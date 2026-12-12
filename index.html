@@ -1,0 +1,649 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Teste t na colmeia</title>
+<meta name="claude:search" content="Aula interativa em formato de vídeo sobre o teste t de Student, com tema de abelhas e uma abelha narradora. Tem cenas animadas com legendas e narração opcional, quizzes que pausam o vídeo, curvas t, exemplos resolvidos passo a passo e calculadoras. Cobre hipóteses nula e alternativa, nível de significância, teste t para uma amostra, amostras pareadas, teste F de Fisher e amostras independentes homo e heterocedásticas.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&family=Nunito:wght@400;600;800&display=swap">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.css">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#f5b301,#140d03);--ink:light-dark(#1d1405,#fdf3d8);
+--panel:light-dark(#fffaf0,#24180a);--soft:light-dark(#fff0c2,#352510);--line:light-dark(#e8cf8a,#4a3618);
+--dark:light-dark(#1d1405,#0b0702);--honey:#f5b301;--hon2:light-dark(#b97f00,#ffc93a);
+--acc:light-dark(#c2185b,#ff5c93);--ok:light-dark(#1f7a3e,#5fd38a);--mute:light-dark(#6b5530,#c7b083)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 Nunito,system-ui,sans-serif;overflow-x:clip;
+background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='56' height='97' viewBox='0 0 56 97'%3E%3Cpath d='M28 0l28 16v32L28 64 0 48V16zM28 64v33' fill='none' stroke='%23000' stroke-opacity='.07' stroke-width='2'/%3E%3C/svg%3E")}
+h1,h2,h3{font-family:"Baloo 2",Nunito,sans-serif;line-height:1.05;margin:0}
+button,input,select{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.wrap{max-width:1180px;margin:0 auto;padding:clamp(14px,3vw,32px) max(16px,3vw)}
+header{display:flex;align-items:center;gap:14px;margin-bottom:16px}
+header h1{font-size:clamp(32px,5vw,50px);color:#1d1405}
+:root[data-theme=dark] header h1{color:var(--honey)}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) header h1{color:var(--honey)}}
+header p{margin:2px 0 0;font-weight:600;opacity:.85}
+header svg{width:72px;flex:none}
+.player{background:var(--dark);border-radius:22px;padding:10px;box-shadow:0 18px 40px rgba(60,30,0,.35)}
+.stage{position:relative;background:var(--panel);border-radius:14px;min-height:clamp(420px,58vh,560px);padding:clamp(16px,3vw,34px);overflow:hidden}
+.cap{display:flex;gap:12px;align-items:center;padding:12px 8px 6px;color:#fdf3d8;min-height:76px}
+.cap svg{width:52px;flex:none}
+.cap p{margin:0;font-size:17px;font-weight:600;line-height:1.4}
+.ctr{display:flex;flex-wrap:wrap;align-items:center;gap:8px;padding:4px 6px 8px;color:#fdf3d8}
+.ctr button,.ctr select{background:#3a2a10;border:0;border-radius:12px;min-height:44px;min-width:44px;padding:0 12px;color:#fdf3d8;display:inline-flex;align-items:center;gap:6px;font-weight:700}
+.ctr button:hover{background:#4d3815}
+.ctr button.pl{background:var(--honey);color:#1d1405}
+.ctr svg{width:20px;height:20px;fill:currentColor}
+.ctr .sp{flex:1}
+.bar{height:12px;background:#3a2a10;border-radius:8px;overflow:hidden;cursor:pointer;margin:2px 6px 10px}
+.bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,#f5b301,#ffd24d);transition:width .4s}
+.chaps{display:flex;flex-wrap:wrap;gap:6px;padding:0 6px 6px}
+.chaps button{border:0;background:#3a2a10;color:#fdf3d8;min-height:44px;padding:0 18px;font-weight:700;font-size:14px;
+clip-path:polygon(12px 0,calc(100% - 12px) 0,100% 50%,calc(100% - 12px) 100%,12px 100%,0 50%)}
+.chaps button.on{background:var(--honey);color:#1d1405}
+.chaps button.done{background:#6b4c12}
+.sc{display:grid;gap:18px;height:100%}
+.sc h2{font-size:clamp(28px,4vw,44px)}
+.sc .tag{font-weight:800;color:var(--hon2);font-size:15px}
+[data-s]{opacity:0;transform:translateY(10px);transition:opacity .45s,transform .45s}
+[data-s].on{opacity:1;transform:none}
+.hl{outline:3px solid var(--acc);outline-offset:3px;border-radius:10px}
+.g2{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:16px}
+.card{background:var(--soft);border-radius:16px;padding:16px 18px}
+.card h3{font-size:22px;margin-bottom:6px}
+.card p{margin:0}
+.big{font-family:"Baloo 2",sans-serif;font-size:clamp(34px,6vw,60px);font-weight:800;line-height:1;color:var(--hon2)}
+.m{font-size:1.15em}
+.fm{background:var(--soft);border-radius:16px;padding:14px 18px;font-size:clamp(17px,2.4vw,22px);overflow-x:auto;text-align:center}
+.steps{display:grid;gap:8px}
+.steps div{background:var(--soft);border-radius:12px;padding:8px 14px;overflow-x:auto}
+.steps b{color:var(--hon2)}
+.rej{color:var(--acc);font-weight:800}
+.acc{color:var(--ok);font-weight:800}
+.note{font-size:14px;color:var(--mute)}
+.verdict,.steps .verdict{border-radius:14px;padding:12px 16px;font-weight:700;background:var(--dark);color:#fdf3d8}
+.verdict b{color:var(--honey)}
+svg.tc{width:100%;height:210px;display:block}
+.flow{display:grid;gap:10px;grid-template-columns:minmax(0,1.2fr) auto minmax(0,1fr);align-items:center}
+.node{background:var(--soft);border-radius:14px;padding:10px 14px;font-weight:700}
+.node.end{background:var(--honey);color:#1d1405}
+.node.no{background:var(--acc);color:#fff}
+.arr{font-weight:800;color:var(--mute);font-size:14px;text-align:center}
+.combs{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px;max-width:620px}
+.hx{aspect-ratio:1.1;clip-path:polygon(25% 3%,75% 3%,100% 50%,75% 97%,25% 97%,0 50%);background:var(--soft);display:grid;place-items:center;text-align:center;line-height:1.1;font-size:13px}
+.hx b{font-family:"Baloo 2";font-size:24px;color:var(--hon2);display:block}
+.hx100{display:grid;grid-template-columns:repeat(20,minmax(0,1fr));gap:3px;margin:6px 0}
+.hx100 span{aspect-ratio:1.1;background:var(--honey);opacity:.55;clip-path:polygon(25% 3%,75% 3%,100% 50%,75% 97%,25% 97%,0 50%)}
+.hx100 span.e{background:var(--acc);opacity:1}
+.dic{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:10px}
+.dic .card{padding:12px 14px}
+.dic .card p{margin:4px 0 0;font-size:15px}
+.dic .sy{font-size:26px;color:var(--hon2);line-height:1.2;min-height:34px}
+.dic .pq{color:var(--mute)}
+.nb{display:grid;gap:4px;margin-top:6px}
+.nb div{display:grid;grid-template-columns:5.5em minmax(0,1fr) 2.5em;align-items:center;gap:8px;font-size:14px}
+.nb i{display:block;height:12px;background:var(--honey);border-radius:6px}
+.tb td.hl2{background:var(--honey);color:#1d1405;font-weight:800}
+.tb tr.hl2 td,.tb td.hl3{background:color-mix(in srgb,var(--honey) 30%,transparent)}
+.tb{border-collapse:collapse;width:100%;font-size:16px;font-variant-numeric:tabular-nums}
+.tb th{font-size:14px;text-align:right;padding:6px 10px;border-bottom:2px solid var(--hon2);color:var(--hon2)}
+.tb td{text-align:right;padding:5px 10px;border-bottom:1px solid var(--line);white-space:nowrap}
+.tb th:first-child,.tb td:first-child{text-align:left}
+.tb .sm td{font-weight:800;border-bottom:0;border-top:2px solid var(--hon2)}
+.quiz{display:grid;gap:10px;max-width:760px}
+.quiz .q{font-size:clamp(19px,2.6vw,24px);font-weight:800}
+.quiz button{text-align:left;background:var(--soft);border:3px solid transparent;border-radius:14px;min-height:52px;padding:10px 16px;font-weight:700}
+.quiz button:hover{border-color:var(--honey)}
+.quiz button.r{border-color:var(--ok);background:color-mix(in srgb,var(--ok) 18%,var(--soft))}
+.quiz button.w{border-color:var(--acc)}
+.quiz .fb{font-weight:700;min-height:1.5em}
+.form{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px}
+.form label{display:grid;gap:4px;font-size:14px;font-weight:700}
+.form input,.form select{font-size:16px;min-height:44px;border-radius:10px;border:2px solid var(--line);background:var(--panel);padding:6px 10px}
+.seg{display:flex;flex-wrap:wrap;gap:8px}
+.seg button{background:var(--soft);border:3px solid transparent;border-radius:12px;min-height:44px;padding:0 14px;font-weight:800}
+.seg button.on{border-color:var(--honey);background:var(--honey);color:#1d1405}
+.res{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:10px}
+.res div{background:var(--soft);border-radius:12px;padding:8px 12px}
+.res b{display:block;font-family:"Baloo 2";font-size:26px;color:var(--hon2);line-height:1.1}
+.sum{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:12px}
+.sum .card .fm{background:var(--panel);font-size:16px;padding:8px;margin:8px 0}
+.hint{position:absolute;right:16px;bottom:12px;background:var(--acc);color:#fff;font-weight:800;border-radius:20px;padding:6px 14px;font-size:14px;display:none}
+.hint.on{display:block}
+.toc{margin-top:22px;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:10px}
+.toc button{background:var(--panel);border:0;border-radius:14px;padding:12px 14px;text-align:left;min-height:56px}
+.toc button b{display:block;font-family:"Baloo 2";font-size:19px}
+.toc button span{font-size:14px;color:var(--mute)}
+footer{margin-top:18px;font-size:14px;font-weight:600}
+.dots{width:100%;height:150px;display:block}
+.bee{animation:fly 3s ease-in-out infinite}
+.wing{animation:flap .18s ease-in-out infinite alternate;transform-origin:50% 100%;transform-box:fill-box}
+@keyframes fly{50%{transform:translateY(-6px)}}
+@keyframes flap{to{transform:scaleY(.6)}}
+@media(prefers-reduced-motion:reduce){.bee,.wing{animation:none}[data-s]{transition:none}.bar i{transition:none}}
+@media(max-width:640px){.flow{grid-template-columns:1fr}.flow .arr{text-align:left}.combs{grid-template-columns:repeat(3,minmax(0,1fr))}.cap p{font-size:16px}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+<defs>
+<g id="beeg">
+<ellipse class="wing" cx="44" cy="24" rx="15" ry="20" fill="#dff3ff" fill-opacity=".85" stroke="#1d1405" stroke-width="2.5"/>
+<ellipse class="wing" cx="62" cy="26" rx="12" ry="17" fill="#dff3ff" fill-opacity=".85" stroke="#1d1405" stroke-width="2.5"/>
+<path d="M88 58l12 4-12 4z" fill="#1d1405"/>
+<ellipse cx="56" cy="60" rx="34" ry="24" fill="#f5b301" stroke="#1d1405" stroke-width="3"/>
+<path d="M50 37c-5 14-5 32 0 46M64 38c-5 14-5 30 0 44M78 44c-4 10-4 22 0 32" stroke="#1d1405" stroke-width="8" fill="none"/>
+<ellipse cx="44" cy="52" rx="14" ry="6" fill="#fff" opacity=".35"/>
+<circle cx="24" cy="56" r="20" fill="#f5b301" stroke="#1d1405" stroke-width="3"/>
+<path d="M14 38c-4-10-10-14-14-14M26 37c0-10 4-16 8-18" stroke="#1d1405" stroke-width="3" fill="none"/>
+<circle cx="0" cy="24" r="3.5" fill="#1d1405"/><circle cx="34" cy="19" r="3.5" fill="#1d1405"/>
+<circle cx="16" cy="53" r="4" fill="#1d1405"/><circle cx="29" cy="52" r="4" fill="#1d1405"/>
+<circle cx="17" cy="52" r="1.3" fill="#fff"/><circle cx="30" cy="51" r="1.3" fill="#fff"/>
+<path d="M16 63c4 5 10 5 14 0" stroke="#1d1405" stroke-width="3" fill="none" stroke-linecap="round"/>
+<circle cx="10" cy="62" r="3.5" fill="#ff8fa3" opacity=".7"/><circle cx="36" cy="61" r="3.5" fill="#ff8fa3" opacity=".7"/>
+</g>
+</defs>
+</svg>
+
+<div class="wrap">
+<header>
+<svg viewBox="-6 0 112 90" aria-hidden="true"><use href="#beeg" class="bee"/></svg>
+<div><h1>Teste t na colmeia</h1><p>Uma aula em vídeo interativo com a abelha Mel. Aperte o play, responda os quizzes e brinque com as calculadoras.</p></div>
+</header>
+
+<div class="player">
+<div class="stage" id="stage" aria-live="polite"></div>
+<div class="cap"><svg viewBox="-6 0 112 90" aria-hidden="true"><use href="#beeg"/></svg><p id="cap">Aperte o play para começar.</p></div>
+<div class="bar" id="bar" title="Progresso"><i id="fill"></i></div>
+<div class="ctr">
+<button id="prev" aria-label="Voltar"><svg viewBox="0 0 24 24"><path d="M6 5h2v14H6zM20 5v14L9 12z"/></svg></button>
+<button id="play" class="pl" aria-label="Reproduzir"><svg viewBox="0 0 24 24" id="pico"><path d="M7 4v16l13-8z"/></svg><span id="plbl">Play</span></button>
+<button id="next" aria-label="Avançar"><svg viewBox="0 0 24 24"><path d="M16 5h2v14h-2zM4 5v14l11-7z"/></svg></button>
+<span id="pos" style="font-weight:700;font-size:14px"></span>
+<span class="sp"></span>
+<button id="voz" aria-pressed="true"><svg viewBox="0 0 24 24"><path d="M3 9v6h4l5 5V4L7 9zm13.5 3A4.5 4.5 0 0 0 14 8v8a4.5 4.5 0 0 0 2.5-4z"/></svg><span id="vlbl">Narração ligada</span></button>
+<select id="vel" aria-label="Velocidade"><option value="0.8">0,8×</option><option value="1" selected>1×</option><option value="1.25">1,25×</option><option value="1.5">1,5×</option></select>
+</div>
+<div class="chaps" id="chaps"></div>
+</div>
+
+<div class="toc" id="toc"></div>
+<footer>Conteúdo baseado na aula “Teste - t” de Luís Fernando Batista Pinto (UFBA, Escola de Medicina Veterinária e Zootecnia, 2022). Atalhos: espaço = play/pausa, setas = passo anterior/próximo.</footer>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.js"></script>
+<script>
+{
+/* ---------- estatística ---------- */
+const lgam=x=>{const c=[76.18009172947146,-86.50532032941677,24.01409824083091,-1.231739572450155,.1208650973866179e-2,-.5395239384953e-5];let y=x,t=x+5.5;t-=(x+.5)*Math.log(t);let s=1.000000000190015;for(const v of c)s+=v/++y;return -t+Math.log(2.5066282746310005*s/x)};
+const bcf=(a,b,x)=>{const T=1e-30,qab=a+b,qap=a+1,qam=a-1;let c=1,d=1-qab*x/qap;if(Math.abs(d)<T)d=T;d=1/d;let h=d;for(let m=1;m<300;m++){const m2=2*m;let aa=m*(b-m)*x/((qam+m2)*(a+m2));d=1+aa*d;if(Math.abs(d)<T)d=T;c=1+aa/c;if(Math.abs(c)<T)c=T;d=1/d;h*=d*c;aa=-(a+m)*(qab+m)*x/((a+m2)*(qap+m2));d=1+aa*d;if(Math.abs(d)<T)d=T;c=1+aa/c;if(Math.abs(c)<T)c=T;d=1/d;const e=d*c;h*=e;if(Math.abs(e-1)<3e-12)break}return h};
+const ib=(x,a,b)=>{if(x<=0)return 0;if(x>=1)return 1;const bt=Math.exp(lgam(a+b)-lgam(a)-lgam(b)+a*Math.log(x)+b*Math.log(1-x));return x<(a+1)/(a+b+2)?bt*bcf(a,b,x)/a:1-bt*bcf(b,a,1-x)/b};
+const tUp=(t,v)=>.5*ib(v/(v+t*t),v/2,.5);
+const fUp=(f,a,b)=>ib(b/(b+a*f),b/2,a/2);
+const inv=(fn,p)=>{let lo=0,hi=1000;for(let i=0;i<90;i++){const m=(lo+hi)/2;fn(m)>p?lo=m:hi=m}return (lo+hi)/2};
+const tcrit=(a,v)=>inv(t=>tUp(t,v),a);
+const fcrit=(a,d1,d2)=>inv(f=>fUp(f,d1,d2),a);
+const tpdf=(x,v)=>Math.exp(lgam((v+1)/2)-lgam(v/2)-.5*Math.log(v*Math.PI)-(v+1)/2*Math.log(1+x*x/v));
+const nf=(x,d=4)=>Number.isFinite(x)?x.toLocaleString('pt-BR',{maximumFractionDigits:d}):'–';
+
+/* ---------- curva t ---------- */
+const curves=new Map();
+function drawT(svg){
+  const o=curves.get(svg);if(!o)return;
+  const W=svg.clientWidth||600,H=210,pad=26,base=H-34;
+  const a=o.alpha??.05,tail=o.tail||'two',v=o.df;
+  const tc=tail==='two'?tcrit(a/2,v):tcrit(a,v);
+  const X=Math.max(4.2,Math.abs(o.t??0)+.8,tc+.8);
+  const sx=x=>pad+(x+X)/(2*X)*(W-2*pad),top=tpdf(0,v),sy=y=>base-y/top*(base-24);
+  let p='';for(let i=0;i<=200;i++){const x=-X+2*X*i/200;p+=(i?'L':'M')+sx(x).toFixed(1)+' '+sy(tpdf(x,v)).toFixed(1)}
+  const area=(x0,x1)=>{let s=`M${sx(x0)} ${base}`;for(let i=0;i<=60;i++){const x=x0+(x1-x0)*i/60;s+=`L${sx(x).toFixed(1)} ${sy(tpdf(x,v)).toFixed(1)}`}return s+`L${sx(x1)} ${base}Z`};
+  if(o.plain){svg.innerHTML=`<path d="${area(-X,X)}" fill="var(--honey)" opacity=".35"/><path d="${p}" fill="none" stroke="var(--hon2)" stroke-width="3.5"/><line x1="${pad}" x2="${W-pad}" y1="${base}" y2="${base}" stroke="currentColor" opacity=".4"/><line x1="${sx(0)}" x2="${sx(0)}" y1="24" y2="${base}" stroke="currentColor" stroke-dasharray="5 4"/><text x="${sx(0)}" y="18" text-anchor="middle" font-size="14" font-weight="800" fill="currentColor">média: a maioria fica aqui</text><text x="${sx(-X*.72)}" y="${base-12}" text-anchor="middle" font-size="13" font-weight="700" fill="currentColor">poucas aqui</text><text x="${sx(X*.72)}" y="${base-12}" text-anchor="middle" font-size="13" font-weight="700" fill="currentColor">poucas aqui</text><text x="${sx(-X*.72)}" y="${H-8}" text-anchor="middle" font-size="13" fill="currentColor">mais leves</text><text x="${sx(X*.72)}" y="${H-8}" text-anchor="middle" font-size="13" fill="currentColor">mais pesadas</text>`;return}
+  let sh='',lb='';
+  const pct=tail==='two'?nf(a*50,2)+'%':nf(a*100,2)+'%';
+  if(tail!=='left'){sh+=`<path d="${area(tc,X)}" fill="var(--acc)" opacity=".75"/>`;lb+=`<text x="${sx(tc)}" y="${H-8}" text-anchor="middle" font-size="13" fill="var(--acc)" font-weight="800">${nf(tc,3)}</text><text x="${Math.min(sx(tc)+34,W-24)}" y="${sy(tpdf(tc,v))-8}" text-anchor="middle" font-size="13" fill="var(--acc)" font-weight="800">${pct}</text>`}
+  if(tail!=='right'){sh+=`<path d="${area(-X,-tc)}" fill="var(--acc)" opacity=".75"/>`;lb+=`<text x="${sx(-tc)}" y="${H-8}" text-anchor="middle" font-size="13" fill="var(--acc)" font-weight="800">−${nf(tc,3)}</text><text x="${Math.max(sx(-tc)-34,24)}" y="${sy(tpdf(tc,v))-8}" text-anchor="middle" font-size="13" fill="var(--acc)" font-weight="800">${pct}</text>`}
+  const mid=tail==='two'?nf(100-a*100,1)+'% não rejeita H0':nf(100-a*100,1)+'% não rejeita H0';
+  let mk='';
+  if(o.t!=null){const x=sx(o.t);mk=`<line x1="${x}" x2="${x}" y1="20" y2="${base}" stroke="currentColor" stroke-width="3" stroke-dasharray="5 4"/><g transform="translate(${x-17} 0) scale(.3)"><use href="#beeg"/></g><text x="${x+(o.t>0?-6:6)}" y="${44}" text-anchor="${o.t>0?'end':'start'}" font-size="14" font-weight="800" fill="currentColor">t calc = ${nf(o.t,4)}</text>`}
+  svg.innerHTML=`${sh}<path d="${p}" fill="none" stroke="var(--hon2)" stroke-width="3.5"/><line x1="${pad}" x2="${W-pad}" y1="${base}" y2="${base}" stroke="currentColor" opacity=".4"/><text x="${sx(0)}" y="${base-10}" text-anchor="middle" font-size="13" font-weight="700" fill="currentColor" opacity=".75">${mid}</text>${lb}${mk}`;
+}
+const ro=new ResizeObserver(es=>es.forEach(e=>drawT(e.target)));
+function curve(svg,o){curves.set(svg,o);ro.observe(svg);drawT(svg)}
+
+const tex=(s,b)=>`<span class="m" data-tex="${s.replace(/"/g,'&quot;')}"${b?' data-b="1"':''}></span>`;
+function renderTex(el){el.querySelectorAll('[data-tex]').forEach(e=>{const s=e.dataset.tex;try{katex.render(s,e,{displayMode:!!e.dataset.b,throwOnError:false})}catch(_){e.textContent=s}})}
+
+/* ---------- quiz ---------- */
+const quiz=(q,opts,a,why)=>({quiz:{q,opts,a,why},h:`<div class="sc"><span class="tag">Hora do quiz da colmeia</span><div class="quiz"><div class="q">${q}</div>${opts.map((o,i)=>`<button data-o="${i}">${o}</button>`).join('')}<div class="fb" id="fb"></div></div></div>`});
+
+const dic=rows=>`<div class="dic">${rows.map(([s,sym,le,oq,pq])=>`<div class="card" data-s="${s}"><div class="sy">${tex(sym)}</div><p><b>Lê-se ${le}.</b> ${oq}</p><p class="pq"><b>Pra que serve:</b> ${pq}</p></div>`).join('')}</div>`;
+const ttab=[[1,'6,314','12,710'],[2,'2,920','4,303'],[3,'2,353','3,182'],[4,'2,132','2,776'],[5,'2,015','2,571'],[10,'1,812','2,228'],[14,'1,761','2,145'],[15,'1,753','2,131'],[20,'1,725','2,086'],[25,'1,708','2,060'],[30,'1,697','2,042'],['∞','1,645','1,960']];
+
+/* ---------- dados ---------- */
+const ca=[10,12,9,13],cb=[8,9,8,10],cd=ca.map((a,i)=>a-cb[i]);
+const ant=[30,28,29,27,28,29,31,28,26,25,27,28,30,32,26],dep=[26,25,23,24,26,27,25,25,25,24,23,27,28,27,25];
+
+/* ---------- cenas ---------- */
+const S=[
+{c:'Início',t:'Oi, eu sou a Mel',h:`<div class="sc" style="grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));align-items:center">
+<div><span class="tag" data-s="0">Aula de estatística</span><h2 style="font-size:clamp(42px,8vw,84px);margin:6px 0 10px" data-s="0">Teste t</h2>
+<p style="font-size:19px;margin:0 0 14px" data-s="1">Comparar <b>médias</b> e decidir se a diferença é real ou só acaso.</p>
+<p class="note" data-s="2">Baseado no material de Luís Fernando Batista Pinto, UFBA, 2022.</p></div>
+<svg viewBox="0 0 340 260" style="width:100%;max-height:360px" data-s="0" aria-hidden="true">
+<g fill="var(--soft)" stroke="var(--hon2)" stroke-width="4">${[[80,70],[160,70],[240,70],[120,140],[200,140],[280,140],[40,140],[160,210],[80,210],[240,210]].map(([x,y])=>`<path d="M${x-36} ${y}l18-31h36l18 31-18 31h-36z"/>`).join('')}</g>
+<g font-family="Baloo 2" font-weight="800" font-size="40" fill="var(--hon2)" text-anchor="middle"><text x="200" y="154">t</text><text x="80" y="224" font-size="26">x̄</text><text x="240" y="84" font-size="26">μ</text></g>
+<g transform="translate(150 20) scale(1.1)" class="bee"><use href="#beeg"/></g></svg></div>`,
+say:['Oi! Eu sou a Mel, a abelha que vai te ensinar o teste t.','O teste t serve para comparar médias. É como perguntar se duas colmeias produzem a mesma quantidade de mel, ou se a diferença que vimos é só obra do acaso.','Tudo aqui vem do material de aula da UFBA. Vamos voar!']},
+
+{c:'Paramétricos',t:'Testes paramétricos',h:`<div class="sc"><h2>O que é um teste paramétrico?</h2>
+<div class="g2"><div class="card" data-s="0"><h3>Compara parâmetros</h3><p>Compara grupos usando <b>parâmetros estatísticos</b> (como média e variância) que são <b>estimados</b> com os dados de uma amostra.</p></div>
+<div class="card" data-s="1"><h3>Mas antes, confira os dados</h3><p>Antes de rodar um teste paramétrico é fundamental verificar se os dados apresentam <b>distribuição adequada</b> (normal).</p></div></div>
+<div class="g2" data-s="2"><div class="card"><h3>População × amostra</h3><p><b>População</b>: todas as abelhas do apiário (milhares, impossível pesar todas). <b>Amostra</b>: as 30 que você conseguiu pesar.</p></div><div class="card"><h3>Parâmetro × estimativa</h3><p><b>Parâmetro</b> é um número da população (letra grega). <b>Estimativa</b> é o mesmo número calculado na amostra (letra latina).</p></div></div>
+<div class="sum" data-s="3"><div class="card" style="text-align:center"><div class="big">μ</div><p><b>mi</b>: média da população</p></div><div class="card" style="text-align:center"><div class="big">x̄</div><p><b>x barra</b>: média da amostra</p></div><div class="card" style="text-align:center"><div class="big">σ</div><p><b>sigma</b>: desvio-padrão da população</p></div><div class="card" style="text-align:center"><div class="big">S</div><p><b>esse</b>: desvio-padrão da amostra</p></div></div></div>`,
+say:['Testes paramétricos comparam grupos usando parâmetros, como a média e a variância, estimados a partir de uma amostra.','Mas atenção: antes de usar um teste paramétrico, é fundamental verificar se os dados têm distribuição adequada, ou seja, se seguem uma distribuição normal. Já já explico o que é isso.','Duas palavras importantes. População é o grupo inteiro, todas as abelhas do apiário, que não dá para pesar. Amostra é o pedaço que você conseguiu medir. Parâmetro é um número da população, e a estimativa é o mesmo número calculado na amostra.','A regra de ouro dos símbolos: letra grega é população, letra latina é amostra. Mi é a média da população e x barra é a média da amostra. Sigma é o desvio-padrão da população e S é o desvio-padrão da amostra. O desvio-padrão mede o quanto os valores se espalham em volta da média.']},
+
+{c:'Paramétricos',t:'Distribuição normal',h:`<div class="sc"><h2>O que é distribuição normal?</h2>
+<div class="g2" style="align-items:center"><svg class="tc" id="cn" data-s="0"></svg>
+<div class="steps"><div data-s="0">É a famosa <b>curva em forma de sino</b>. Pese 1.000 abelhas operárias: a maioria pesa perto da média, e pouquíssimas são muito leves ou muito pesadas.</div>
+<div data-s="1">Ela é <b>simétrica</b>: o lado esquerdo é o espelho do direito, e a média fica bem no meio.</div>
+<div data-s="2"><b>Por que importa:</b> o teste t foi construído supondo que os dados têm esse formato. Se os dados forem muito tortos, o t pode errar.</div>
+<div data-s="3"><b>Como checar:</b> com um teste de normalidade (por exemplo, Shapiro-Wilk) ou olhando um histograma. Se não for normal e a amostra for pequena, use um teste não paramétrico (por exemplo, Wilcoxon ou Mann-Whitney).</div></div></div>
+<p class="note" data-s="3">Os nomes dos testes são complemento da Mel: o material só diz “teste de normalidade” e “teste não paramétrico”.</p></div>`,
+init(el){curve(el.querySelector('#cn'),{df:300,plain:true})},
+say:['O que é distribuição normal? É a famosa curva em forma de sino. Se você pesar mil abelhas operárias, a maioria vai pesar perto da média, e pouquíssimas serão muito leves ou muito pesadas.','Ela é simétrica: o lado esquerdo é o espelho do direito, e a média fica bem no meio.','Por que isso importa? Porque o teste t foi construído supondo que os dados têm esse formato. Se os dados forem muito tortos, o resultado do t pode enganar.','Como checar? Com um teste de normalidade, como o de Shapiro-Wilk, ou olhando um histograma. Se os dados não forem normais e a amostra for pequena, use um teste não paramétrico, como Wilcoxon ou Mann-Whitney. Esses nomes são um complemento meu: o material só fala teste de normalidade e teste não paramétrico.']},
+
+{c:'Teste t',t:'Até dois grupos',h:`<div class="sc"><h2>Teste t: até dois grupos</h2>
+<p data-s="0" style="margin:0;font-size:18px">Um dos principais testes de <b>comparação de médias</b> quando se tem <b>até dois grupos</b>.</p>
+<div class="g2"><div class="card" data-s="1"><h3>Grupos independentes</h3><p>Dados <b>não pareados</b>. Ex.: abelhas da colmeia A contra abelhas da colmeia B. Cada uma é medida uma vez só.</p>
+<svg viewBox="0 0 260 90" style="width:100%;height:90px" aria-hidden="true"><g transform="translate(10 10) scale(.55)"><use href="#beeg"/></g><g transform="translate(70 30) scale(.45)"><use href="#beeg"/></g><text x="130" y="55" font-size="28" font-weight="800" fill="var(--acc)" text-anchor="middle">×</text><g transform="translate(160 10) scale(.55)"><use href="#beeg"/></g><g transform="translate(205 34) scale(.42)"><use href="#beeg"/></g></svg></div>
+<div class="card" data-s="2"><h3>Grupos relacionados</h3><p>Dados <b>pareados</b>. Ex.: as <b>mesmas</b> colmeias medidas antes e depois de um tratamento.</p>
+<svg viewBox="0 0 260 90" style="width:100%;height:90px" aria-hidden="true"><g transform="translate(20 15) scale(.6)"><use href="#beeg"/></g><text x="130" y="55" font-size="15" font-weight="800" fill="currentColor" text-anchor="middle">antes → depois</text><g transform="translate(180 15) scale(.6)"><use href="#beeg"/></g></svg></div></div></div>`,
+say:['O teste t é um dos principais testes de comparação de médias quando temos até dois grupos.','Os grupos podem ser independentes, ou não pareados: por exemplo, abelhas da colmeia A contra abelhas da colmeia B.','Ou podem ser relacionados, os dados pareados: as mesmas colmeias, medidas antes e depois de um tratamento.']},
+
+{c:'Fluxograma',t:'Qual distribuição usar?',h:`<div class="sc"><h2>Qual distribuição usar?</h2>
+<div class="node" data-s="0" style="justify-self:center;text-align:center;font-size:19px">Primeira pergunta: a amostra tem mais de 30 observações (n &gt; 30)?</div>
+<div class="g2" style="align-items:start">
+<div class="card br" data-s="1"><h3>Sim: amostra grande</h3><p class="arr" style="text-align:left">n &gt; 30 →</p><div class="node end">Use a distribuição t direto</div><p class="note" style="margin-top:8px">Com amostra grande não é preciso checar a normalidade antes.</p></div>
+<div class="card br" data-s="2"><h3>Não: amostra pequena</h3><p class="arr" style="text-align:left">n ≤ 30 → primeiro faça um teste de normalidade</p>
+<div class="steps"><div class="node no" data-s="3">Dados não normais → teste não paramétrico</div><div class="node end" data-s="4">Normais e σ da população conhecido → distribuição normal (z)</div><div class="node end" data-s="5">Normais e σ desconhecido → distribuição t</div></div></div></div>
+<div class="verdict" data-s="6">Os dois caminhos podem terminar no <b>t</b>. O que muda é o pedágio: com <b>amostra pequena</b> você precisa provar a normalidade antes; com <b>amostra grande</b>, não.</div>
+<p class="note" data-s="6">σ é o desvio-padrão da população. Na prática quase nunca o conhecemos, por isso o teste t é tão usado.</p></div>`,
+say:['Primeira pergunta do fluxograma: a amostra tem mais de 30 observações?','Se sim, a amostra é grande: use a distribuição t direto, sem precisar checar a normalidade.','Se não, a amostra é pequena. Aí existe um passo a mais: verificar se os dados seguem distribuição normal, com um teste de normalidade.','Se os dados não forem normais, use um teste não paramétrico.','Se forem normais e você conhece o desvio-padrão da população, sigma, use a distribuição normal.','E se forem normais mas o desvio-padrão da população é desconhecido, use a distribuição t.','Repare: os dois caminhos podem chegar no t. A diferença é que, com amostra pequena, você precisa checar a normalidade antes.']},
+
+{c:'Fluxograma',t:'Quem é quem: n, σ, S, z e t',h:`<div class="sc"><span class="tag">Dicionário do fluxograma</span><h2>Quem é quem no fluxograma</h2>
+${dic([
+[0,'n','“ene”','Tamanho da amostra: quantas abelhas você mediu.','Decidir o caminho do fluxograma (mais ou menos de 30) e calcular os graus de liberdade.'],
+[0,'\\sigma','“sigma”','Desvio-padrão da população inteira. Letra grega, então é da população.','Se você conhece, pode usar a distribuição normal (z). Na prática quase nunca conhecemos.'],
+[1,'S','“esse”','Desvio-padrão da amostra, calculado com os dados que você tem.','Entra no lugar do σ quando ele é desconhecido, que é o caso comum.'],
+[1,'S^2','“esse ao quadrado”','Variância da amostra: o desvio-padrão ao quadrado.','Aparece nas fórmulas de pareado e de duas amostras.'],
+[2,'z','“zê”','Valor da distribuição normal padrão.','Usado quando σ é conhecido. Com 5% bilateral, o limite é 1,96.'],
+[2,'t','“tê”','Valor da distribuição t de Student: parecida com a normal, mas com as pontas mais grossas.','Usado quando trocamos σ por S. As pontas grossas compensam a incerteza extra. Com n grande, o t fica quase igual ao z.']
+])}</div>`,
+say:['Vamos traduzir os símbolos do fluxograma. N é o tamanho da amostra: quantas abelhas você mediu. Ele decide o caminho, mais ou menos de 30. E sigma é o desvio-padrão da população inteira. Como é letra grega, é da população, e quase nunca a gente conhece.','S é o desvio-padrão da amostra, calculado com os seus dados. Ele entra no lugar do sigma quando o sigma é desconhecido. E S ao quadrado é a variância, o desvio-padrão elevado ao quadrado.','Por fim, z e t. O z vem da distribuição normal e é usado quando você conhece o sigma. O t vem da distribuição t de Student, que parece a normal, mas tem as pontas mais grossas para compensar a incerteza de usar S no lugar de sigma. Com amostras grandes, o t fica quase igual ao z.']},
+
+{c:'Fluxograma',t:'Quiz 1',...quiz('Uma apicultora pesou 20 abelhas-rainha. Os dados são normais e ela não conhece o desvio-padrão da população. Qual distribuição ela deve usar?',['Distribuição normal (z)','Distribuição t','Um teste não paramétrico'],1,'Como n = 20 é amostra pequena, ela seguiu o caminho do “não”: checou a normalidade (os dados são normais) e não conhece σ. Esse caminho também termina na distribuição t.'),
+say:['Hora do quiz! Leia a pergunta e escolha uma resposta. O vídeo espera por você.']},
+
+{c:'Hipóteses',t:'H0 e H1',h:`<div class="sc"><h2>Hipóteses: o que o teste decide</h2>
+<div class="g2"><div class="card" data-s="0"><h3>H0, a hipótese nula</h3><p>Diz que <b>não há diferença</b>: ${tex('\\mu_A=\\mu_B')}. Se as médias da amostra saíram diferentes, foi só acaso.</p></div>
+<div class="card" data-s="1"><h3>H1, a hipótese alternativa</h3><p>Diz que <b>há diferença</b>: ${tex('\\mu_A\\neq\\mu_B')} (ou ${tex('>')}, ou ${tex('<')}). É o que você normalmente quer investigar.</p></div></div>
+<div class="g2" style="align-items:center"><div class="card" data-s="2"><h3>A colmeia é inocente até que se prove o contrário</h3><p>Como num julgamento, o teste começa acreditando na H0. Só a rejeitamos quando a evidência (o t calculado) é forte o bastante.</p></div>
+<div class="card" data-s="3"><h3>Nível de significância α = 5%</h3><div class="hx100" aria-label="100 favos, 5 em destaque">${Array.from({length:100},(_,i)=>`<span${[17,42,58,73,91].includes(i)?' class="e"':''}></span>`).join('')}</div><p class="note">É o risco que aceitamos de rejeitar H0 quando ela é verdadeira: 5 erros a cada 100 testes.</p></div></div>
+<div class="g2"><div class="verdict" data-s="4">${tex('t_{calc}>t_{tab}')} → <b>rejeita-se H0</b>. A diferença é real (fica com H1).</div><div class="verdict" data-s="5">${tex('t_{calc}\\le t_{tab}')} → <b>não se rejeita H0</b>. Não houve evidência de diferença, o que não prova que as médias são iguais.</div></div></div>`,
+say:['Todo teste t decide entre duas hipóteses. A primeira é a H zero, a hipótese nula: ela diz que não há diferença entre as médias, e que qualquer diferença que vimos na amostra foi só acaso.','A segunda é a H um, a hipótese alternativa: ela diz que há diferença. Pode ser diferente, maior ou menor. Normalmente é o que você quer investigar.','Funciona como um julgamento: a colmeia é inocente até que se prove o contrário. O teste começa acreditando na H zero e só a rejeita se a evidência for forte.','Quão forte? Quem define é o nível de significância, alfa, que no material é 5%. É o risco que aceitamos de rejeitar a H zero quando ela é verdadeira: 5 favos errados em cada 100.','A decisão: se o t calculado for maior que o t tabelado, rejeitamos a H zero. A diferença é real.','Se o t calculado for menor ou igual, não rejeitamos a H zero. Atenção: isso não prova que as médias são iguais, só mostra que não houve evidência suficiente de diferença. Por isso é melhor dizer não rejeita do que aceita.']},
+
+{c:'Hipóteses',t:'Quiz: hipóteses',...quiz('Você quer saber se colmeias perto de girassóis produzem MAIS mel do que colmeias longe deles. Qual é a H1?',['μ girassol = μ longe','μ girassol ≠ μ longe','μ girassol > μ longe'],2,'A pergunta é “produzem mais”, então a H1 é unilateral: μ girassol > μ longe. A H0 é sempre a da igualdade: μ girassol = μ longe.'),
+say:['Quiz de hipóteses! Preste atenção na palavra que define a pergunta.']},
+
+{c:'Hipóteses',t:'Quiz: decisão',...quiz('Num teste, deu t calculado = 1,2 e t tabelado = 2,1. Qual é a forma correta de concluir?',['Provamos que as médias são iguais','Não rejeitamos H0: não há evidência de diferença','Rejeitamos H0: as médias são diferentes'],1,'1,2 ≤ 2,1, então não rejeitamos H0. Isso não prova igualdade: só não houve evidência suficiente de diferença.'),
+say:['Mais uma sobre como tirar a conclusão.']},
+
+{c:'Uma amostra',t:'A ideia da uma amostra',h:`<div class="sc"><h2>Uma amostra: meu grupo contra uma referência</h2>
+<div class="g2" style="align-items:start"><div class="steps">
+<div data-s="0">Você tem <b>um grupo só</b> (as 16 colmeias do seu apiário) e um <b>número de referência</b> conhecido (a média da região: 20 kg de mel).</div>
+<div data-s="1">Suas colmeias deram média de <b>23 kg</b>. A pergunta: meu apiário é <b>diferente</b> da região, ou esses 3 kg a mais são só acaso?</div>
+<div data-s="2">A fórmula é <b>sinal ÷ ruído</b>. Sinal: a distância entre a sua média e a referência. Ruído: o quanto a sua média oscilaria só por acaso.</div></div>
+<div class="fm" data-s="2">${tex('t=\\dfrac{|\\bar x-\\mu|}{S/\\sqrt n}\\qquad gl=n-1',1)}<p class="note" style="margin:8px 0 0">em cima: sinal · embaixo: ruído</p></div></div>
+<p class="note" data-s="0">Exemplo inventado pela Mel para treinar. O exemplo do material (leite) vem logo depois.</p></div>`,
+say:['No teste t para uma amostra, você tem um grupo só, por exemplo as 16 colmeias do seu apiário, e um número de referência conhecido, como a média da região: 20 quilos de mel.','Suas colmeias deram média de 23 quilos. A pergunta é: o meu apiário é diferente da região, ou esses 3 quilos a mais são só acaso?','A fórmula funciona como sinal dividido por ruído. O sinal é a distância entre a sua média e a referência. O ruído é o quanto a sua média poderia oscilar só por acaso. Vamos traduzir cada símbolo.']},
+
+{c:'Uma amostra',t:'Dicionário: uma amostra',h:`<div class="sc"><span class="tag">Dicionário da uma amostra</span><h2>O que cada símbolo quer dizer</h2>
+${dic([
+[0,'\\bar x','“x barra”','Média da sua amostra.','É o que você mediu: 23 kg nas suas colmeias.'],
+[0,'\\mu','“mi”','Média de referência da população, supostamente conhecida.','É com quem você compara: 20 kg da região.'],
+[1,'|\\bar x-\\mu|','“módulo de x barra menos mi”','A distância entre a sua média e a referência. As barras retas tiram o sinal: fica sempre positivo.','É o sinal: |23 − 20| = 3.'],
+[1,'S','“esse”','Desvio-padrão da amostra: o quanto as colmeias variam entre si.','Mede a bagunça dos dados. Aqui, S = 4 kg.'],
+[2,'\\sqrt n','“raiz de n”','Raiz quadrada do tamanho da amostra.','Quanto mais colmeias, maior a raiz e menor o ruído: √16 = 4.'],
+[2,'S/\\sqrt n','“erro-padrão”','O quanto a média da amostra oscilaria por acaso.','É o ruído: 4 ÷ 4 = 1.'],
+[3,'t','“tê calculado”','Sinal ÷ ruído: quantos erros-padrão a sua média está longe da referência.','Comparar com a tabela: quanto maior, mais forte a evidência.'],
+[3,'gl=n-1','“graus de liberdade”','Tamanho da amostra menos 1.','Escolher a linha da tabela t: 16 − 1 = 15.']
+])}</div>`,
+say:['X barra é a média da sua amostra: os 23 quilos. E mi é a média de referência da população, os 20 quilos da região. É com ela que você compara.','As barras retas em volta de x barra menos mi são o módulo: elas tiram o sinal, então a distância fica sempre positiva. Aqui, 23 menos 20 dá 3. Esse é o sinal. E S é o desvio-padrão da amostra: o quanto as colmeias variam entre si. Vamos supor 4 quilos.','A raiz de n é a raiz do tamanho da amostra: raiz de 16 dá 4. E S dividido pela raiz de n é o erro-padrão, o ruído: 4 dividido por 4 dá 1.','Por fim, o t é sinal dividido por ruído, e os graus de liberdade são n menos 1, que escolhem a linha da tabela t. Agora vamos às contas.']},
+
+{c:'Uma amostra',t:'Uma amostra passo a passo',h:`<div class="sc"><span class="tag">Passo a passo com as colmeias</span><h2>Do sinal à decisão</h2>
+<div class="g2" style="align-items:start"><div class="steps">
+<div data-s="0"><b>Passo 1, sinal.</b> ${tex('|\\bar x-\\mu|=|23-20|=3')}</div>
+<div data-s="1"><b>Passo 2, ruído.</b> ${tex('\\dfrac{S}{\\sqrt n}=\\dfrac{4}{\\sqrt{16}}=\\dfrac44=1')}</div>
+<div data-s="2"><b>Por que dividir pela raiz de n?</b> Com mais colmeias, a média fica mais confiável e o ruído diminui:<div class="nb">${[[4,2],[16,1],[64,.5]].map(([n,r])=>`<div><span>n = ${n}</span><i style="width:${r*45}%"></i><b>${nf(r,1)}</b></div>`).join('')}</div></div>
+<div data-s="3"><b>Passo 3, t.</b> ${tex('t=\\dfrac31=3')}: a média está a 3 erros-padrão da referência.</div>
+<div data-s="4"><b>Passo 4, tabela.</b> ${tex('gl=16-1=15')}, coluna 0,025 (bilateral 5%): ${tex('t_{tab}=2{,}131')}</div>
+<div class="verdict" data-s="5">3 &gt; 2,131 → <b>rejeita-se H0</b>: o apiário produz diferente da região.</div></div>
+<div data-s="4"><svg class="tc" id="c6"></svg></div></div></div>`,
+init(el){curve(el.querySelector('#c6'),{df:15,t:3})},
+say:['Passo 1, o sinal: o módulo de 23 menos 20, que dá 3.','Passo 2, o ruído: S dividido pela raiz de n. 4 dividido pela raiz de 16, que é 4, dá 1.','Por que dividir pela raiz de n? Porque com mais colmeias a média fica mais confiável. Veja as barras: com 4 colmeias o ruído seria 2, com 16 é 1, e com 64 cai para 0,5.','Passo 3, o t: sinal dividido por ruído, 3 dividido por 1, igual a 3. A sua média está a 3 erros-padrão de distância da referência.','Passo 4, a tabela: os graus de liberdade são 16 menos 1, igual a 15. Na coluna 0,025, que é a do bilateral com 5%, encontramos 2,131.','Como 3 é maior que 2,131, rejeitamos H zero: o apiário produz diferente da região.']},
+
+{c:'Uma amostra',t:'Exemplo: leite no Sul da Bahia',h:`<div class="sc"><span class="tag">Exemplo do material</span><h2 style="font-size:clamp(24px,3.4vw,36px)">A fazenda produz igual à região?</h2>
+<p data-s="0" style="margin:0">Média da região: <b>μ = 9.000 kg</b>. Você acompanhou <b>n = 31 vacas</b> de uma propriedade: média <b>x̄ = 7.800 kg</b>, desvio-padrão <b>S = 1.800 kg</b>. Use 5% de significância.</p>
+<div class="g2" style="align-items:start"><div class="steps">
+<div data-s="1"><b>Hipóteses</b> ${tex('H_0:\\mu_P=\\mu_R')} &nbsp; ${tex('H_1:\\mu_P\\neq\\mu_R')} <span class="note">(P = propriedade, R = região)</span></div>
+<div data-s="2"><b>Passo 1, sinal.</b> ${tex('|7800-9000|=1200')}</div>
+<div data-s="3"><b>Passo 2, ruído.</b> ${tex('\\sqrt{31}=5{,}5678')} e ${tex('\\dfrac{1800}{5{,}5678}=323{,}29')}</div>
+<div data-s="4"><b>Passo 3, t.</b> ${tex('t=\\dfrac{1200}{323{,}29}=3{,}7119')}</div>
+<div data-s="5"><b>Passo 4, tabela.</b> ${tex('gl=31-1=30')}: linha 30, coluna 0,025 → ${tex('t_{tab}=2{,}042')}</div>
+<div data-s="6" class="verdict">3,7119 &gt; 2,042 → <b>rejeita-se H0</b>. A média da propriedade é diferente da média da região (teste t, 5%).</div></div>
+<div data-s="5"><svg class="tc" id="c1"></svg></div></div></div>`,
+init(el){curve(el.querySelector('#c1'),{df:30,t:3.7119})},
+say:['Agora o exemplo do material. A produção de leite no Sul da Bahia tem média de 9 mil quilos: esse é o mi, a referência. Numa propriedade, 31 vacas tiveram média de 7.800 quilos, o x barra, com desvio-padrão de 1.800, o S.','As hipóteses: H zero diz que a média da propriedade, mi P, é igual à da região, mi R. H um diz que são diferentes.','Passo 1, o sinal: o módulo de 7.800 menos 9.000 dá 1.200. O sinal de menos some por causa do módulo.','Passo 2, o ruído: a raiz de 31 é 5,5678. Dividindo 1.800 por 5,5678, o erro-padrão é 323,29.','Passo 3, o t: 1.200 dividido por 323,29, igual a 3,7119. A média da fazenda está a quase 4 erros-padrão da média da região.','Passo 4: os graus de liberdade são 31 menos 1, igual a 30. Na tabela t, linha 30, coluna 0,025, encontramos 2,042. Veja na curva: a abelha caiu dentro da área rosa, a região de rejeição.','Como 3,7119 é maior que 2,042, rejeitamos H zero. A média da propriedade é diferente da média da região.']},
+
+{c:'Uma amostra',t:'Quiz 2',...quiz('No exemplo do leite, t calculado = 3,7119 e t tabelado = 2,042. Qual a decisão?',['Não rejeitar H0: as médias são iguais','Rejeitar H0: a média da fazenda difere da região','Não dá para decidir sem mais dados'],1,'t calculado maior que t tabelado: o valor caiu na região de rejeição, então rejeitamos H0.'),
+say:['Quiz rápido sobre o exemplo do leite.']},
+
+{c:'Uma amostra',t:'Laboratório: uma amostra',h:`<div class="sc"><span class="tag">Sua vez de experimentar</span><h2 style="font-size:clamp(24px,3.4vw,36px)">Calculadora do teste t para uma amostra</h2>
+<div class="form"><label>Média da amostra x̄<input id="a_x" type="number" value="7800" step="any"></label><label>Referência μ<input id="a_m" type="number" value="9000" step="any"></label><label>Desvio-padrão S<input id="a_s" type="number" value="1800" step="any" min="0"></label><label>Tamanho n<input id="a_n" type="number" value="31" min="2" step="1"></label></div>
+<div class="g2" style="align-items:center"><div class="res" id="a_r"></div><svg class="tc" id="c2"></svg></div>
+<div class="verdict" id="a_v"></div></div>`,
+init(el){const g=id=>+el.querySelector('#'+id).value;const up=()=>{const x=g('a_x'),m=g('a_m'),s=g('a_s'),n=Math.round(g('a_n'));if(!(s>0&&n>=2))return;const t=Math.abs(x-m)/(s/Math.sqrt(n)),df=n-1,tc=tcrit(.025,df);el.querySelector('#a_r').innerHTML=`<div>t calculado<b>${nf(t)}</b></div><div>gl<b>${df}</b></div><div>t tabelado (5%)<b>${nf(tc,3)}</b></div>`;el.querySelector('#a_v').innerHTML=t>tc?'t calc &gt; t tab → <b>rejeita-se H0</b>: a média é diferente da referência.':'t calc ≤ t tab → <b>não se rejeita H0</b>: não há evidência de diferença.';curve(el.querySelector('#c2'),{df,t})};el.querySelectorAll('input').forEach(i=>i.addEventListener('input',up));up()},
+say:['Agora é com você! Mude os números e veja o t, os graus de liberdade e a decisão mudarem na hora.','Tente, por exemplo, colocar a média da amostra em 8.800. A diferença fica pequena e a abelha sai da área rosa. Quando terminar, aperte avançar.']},
+
+{c:'Caudas',t:'Bilateral ou unilateral',h:`<div class="sc"><h2>Teste bilateral ou unilateral?</h2>
+<div class="seg" id="tl"><button data-t="two" class="on">${'H1: μp ≠ μR (bilateral)'}</button><button data-t="right">H1: μp &gt; μR (unilateral)</button><button data-t="left">H1: μp &lt; μR (unilateral)</button></div>
+<svg class="tc" id="c3"></svg>
+<div class="card" data-s="0"><p><b>Cauda</b> é cada ponta fina da curva. A <b>área rosa</b> é a <b>região de rejeição</b>: se o t calculado cair nela, rejeitamos H0. O tamanho total da área rosa é o <b>α = 5%</b>, e o número na borda dela é o <b>t tabelado</b>.</p></div>
+<div class="g2"><div class="card" data-s="1"><h3>Bilateral</h3><p>Os 5% se dividem: <b>2,5% em cada cauda</b>. Use quando H1 diz apenas “diferente”.</p></div><div class="card" data-s="2"><h3>Unilateral</h3><p>Os <b>5% ficam numa cauda só</b>, à direita (maior) ou à esquerda (menor).</p></div></div>
+<p class="note" data-s="3">Complemento da Mel: na tabela t do material, cada coluna é a área de <b>uma cauda</b>. Para bilateral com 5%, olhe a coluna 0,025; para unilateral com 5%, a coluna 0,05. Por isso, com gl = 30, o bilateral dá 2,042 e o unilateral dá 1,697.</p></div>`,
+init(el){const sv=el.querySelector('#c3');curve(sv,{df:30,tail:'two'});el.querySelectorAll('#tl button').forEach(b=>b.onclick=()=>{el.querySelectorAll('#tl button').forEach(x=>x.classList.toggle('on',x===b));curve(sv,{df:30,tail:b.dataset.t})})},
+step(st,el){const m={1:'two',2:'right'}[st];if(m){el.querySelectorAll('#tl button').forEach(x=>x.classList.toggle('on',x.dataset.t===m));curve(el.querySelector('#c3'),{df:30,tail:m})}},
+say:['Primeiro, o que é cauda: cada ponta fina da curva. A área rosa é a região de rejeição. Se o t calculado cair nela, rejeitamos H zero. O tamanho da área rosa é o alfa, 5%, e o número na borda dela é o t tabelado. Toque nos botões para comparar os três tipos de hipótese alternativa.','No teste bilateral, H um diz apenas que as médias são diferentes. Os 5% se dividem em duas caudas: 2,5% de cada lado.','No teste unilateral, H um diz maior ou menor. Aí os 5% inteiros ficam numa cauda só.','Uma dica extra: na tabela t do material, cada coluna mostra a área de uma cauda. Para bilateral com 5%, use a coluna 0,025. Para unilateral com 5%, a coluna 0,05.']},
+
+{c:'Caudas',t:'Como ler a tabela t',h:`<div class="sc"><span class="tag">Passo a passo da tabela</span><h2>Como achar o t tabelado</h2>
+<div class="g2" style="align-items:start"><div class="scroll"><table class="tb" id="tt"><tr><th>gl</th><th>coluna 0,05</th><th>coluna 0,025</th></tr>${ttab.map(([g,a,b])=>`<tr data-g="${g}"><td>${g}</td><td>${a}</td><td>${b}</td></tr>`).join('')}</table><p class="note">Trecho da tabela t do material.</p></div>
+<div class="steps"><div data-s="0">A tabela tem <b>linhas</b> (os graus de liberdade, gl) e <b>colunas</b> (a área de <b>uma</b> cauda).</div>
+<div data-s="1"><b>Passo 1, a linha.</b> Calcule o gl. No exemplo do leite: ${tex('gl=31-1=30')}.</div>
+<div data-s="2"><b>Passo 2, a coluna.</b> Bilateral com 5%: as caudas têm 2,5% cada, então coluna <b>0,025</b>. Unilateral com 5%: coluna <b>0,05</b>.</div>
+<div data-s="3"><b>Passo 3, o cruzamento.</b> Linha 30 com coluna 0,025: ${tex('t_{tab}=2{,}042')}.</div>
+<div data-s="4"><b>E se o gl não está na tabela?</b> Com gl = 40, olhe os vizinhos (30 e ∞): o valor fica entre 1,960 e 2,042. Usar o maior (2,042) é o jeito mais seguro.</div></div></div></div>`,
+step(st,el){const tb=el.querySelector('#tt');tb.querySelectorAll('.hl2,.hl3').forEach(x=>x.classList.remove('hl2','hl3'));const row=tb.querySelector('tr[data-g="30"]');if(st===1||st===3)row.classList.add('hl2');if(st>=2&&st<4)tb.querySelectorAll('tr').forEach((r,i)=>{if(i&&r.cells[2])r.cells[2].classList.add('hl3')});if(st===3)row.cells[2].classList.add('hl2');if(st===4){row.cells[2].classList.add('hl2');tb.querySelector('tr[data-g="∞"]').cells[2].classList.add('hl2')}},
+say:['Agora, como achar o t tabelado. A tabela tem linhas, que são os graus de liberdade, e colunas, que são a área de uma cauda só.','Passo 1, a linha: calcule os graus de liberdade. No exemplo do leite, 31 menos 1 dá 30. Achamos a linha 30.','Passo 2, a coluna: no bilateral com 5%, cada cauda tem 2,5%, então usamos a coluna 0,025. No unilateral com 5%, a coluna 0,05.','Passo 3, o cruzamento: linha 30 com coluna 0,025 dá 2,042. Esse é o t tabelado.','E se o grau de liberdade não estiver na tabela, como 40? Olhe os vizinhos, 30 e infinito: o valor fica entre 1,96 e 2,042. Usar o maior é o jeito mais seguro.']},
+
+{c:'Pareadas',t:'A ideia do pareado',h:`<div class="sc"><h2>Pareado: a mesma colmeia, duas vezes</h2>
+<div class="g2" style="align-items:start"><div class="scroll"><table class="tb"><tr><th>Colmeia</th><th>Antes (kg)</th><th>Depois (kg)</th><th data-s="1">Diferença d</th></tr>${ca.map((a,i)=>`<tr><td>${i+1}</td><td>${a}</td><td>${cb[i]}</td><td data-s="1"><b>${a}−${cb[i]} = ${a-cb[i]}</b></td></tr>`).join('')}</table><p class="note">Exemplo inventado pela Mel: mel produzido por 4 colmeias antes e depois de trocar a alimentação.</p></div>
+<div class="steps"><div data-s="0">Cada colmeia foi medida <b>duas vezes</b>. As medidas andam em <b>pares</b>.</div>
+<div data-s="1">O truque: <b>subtrair</b>. Cada par vira um número só, a diferença ${tex('d=\\text{antes}-\\text{depois}')}.</div>
+<div data-s="2">Por quê? Cada colmeia tem seu jeito: umas são fortes, outras fracas. A diferença tira esse “jeito” e sobra só o efeito do tratamento.</div>
+<div data-s="3">Se o tratamento não fez nada, as diferenças ficam perto de <b>zero</b>. A pergunta vira: ${tex('H_0:\\mu_d=0')} contra ${tex('H_1:\\mu_d\\neq0')}.</div>
+<div data-s="4" class="verdict">No fundo, o teste pareado é um <b>teste t de uma amostra</b> feito nas diferenças, comparando com zero. São 3 passos: média, variância e o t.</div></div></div></div>`,
+say:['Vamos com calma no teste pareado. Imagine 4 colmeias. Pesei o mel de cada uma antes e depois de trocar a alimentação. Cada colmeia foi medida duas vezes, então as medidas andam em pares.','O truque é subtrair. Para cada colmeia, faço antes menos depois. A colmeia 1 tinha 10 quilos e passou a ter 8, então a diferença é 2. Agora cada par virou um número só.','Por que subtrair? Porque cada colmeia tem seu jeito: umas são fortes, outras fracas. A diferença tira esse jeito da colmeia e sobra só o efeito da troca de alimentação.','Se a troca não fez nada, as diferenças ficam perto de zero. Então a pergunta vira: a média das diferenças é zero ou não? Isso é o mesmo que o material escreve como média antes igual à média depois.','No fundo, o teste pareado é um teste t de uma amostra feito nas diferenças, comparando com zero. Agora vamos aos três passos: a média, a variância e o t.']},
+
+{c:'Pareadas',t:'Dicionário dos símbolos',h:`<div class="sc"><span class="tag">Antes das contas</span><h2>O que cada símbolo quer dizer</h2>
+<div class="dic">${[
+[0,'d_i','“d i”','A diferença de um par: antes menos depois, de uma colmeia só. O i é o número da colmeia (1, 2, 3…).','Transforma cada par em um número só. Colmeia 1: 10 − 8 = 2.'],
+[0,'n','“ene”','Quantos pares você tem.','Dividir na média e achar os graus de liberdade. Aqui, n = 4.'],
+[1,'\\sum','“somatório”','A letra grega sigma maiúscula. Significa: some tudo.','Somar todas as diferenças de uma vez: 2 + 3 + 1 + 3 = 9.'],
+[1,'\\bar d','“d barra”','A média das diferenças. A barra em cima sempre quer dizer média.','Mostra o tamanho do efeito: em média a produção caiu 2,25 kg.'],
+[2,'d_i-\\bar d','“d i menos d barra”','Quanto cada diferença se afasta da média.','Medir quem fugiu do padrão. Colmeia 3: 1 − 2,25 = −1,25.'],
+[2,'(\\;)^2','“ao quadrado”','Multiplicar o número por ele mesmo.','Deixar tudo positivo, para os negativos não cancelarem os positivos.'],
+[3,'S_d^2','“S d ao quadrado”','A variância das diferenças: o quanto as diferenças variam entre si.','Saber se as colmeias reagiram parecido (pequena) ou cada uma de um jeito (grande).'],
+[3,'n-1','“ene menos um”','O número de pares menos 1. É também o gl, os graus de liberdade.','Dividir na variância e escolher a linha da tabela t. Aqui, 4 − 1 = 3.'],
+[4,'\\sqrt{\\;}','“raiz quadrada”','O contrário de elevar ao quadrado.','Desfazer o quadrado da variância e voltar para a unidade original (kg).'],
+[4,'\\sqrt{S_d^2/n}','“erro-padrão”','O quanto a média das diferenças oscilaria só por acaso.','É o “ruído” do denominador do t.'],
+[5,'t','“tê calculado”','Quantos erros-padrão a média das diferenças está longe do zero.','Comparar com a tabela: quanto maior, mais forte a evidência de diferença.'],
+[5,'\\mu_d','“mi d”','A média verdadeira das diferenças na população toda (que não conhecemos).','Escrever as hipóteses: H0 diz μd = 0 (o tratamento não fez nada).']
+].map(([s,sym,le,oq,pq])=>`<div class="card" data-s="${s}"><div class="sy">${tex(sym)}</div><p><b>Lê-se ${le}.</b> ${oq}</p><p class="pq"><b>Pra que serve:</b> ${pq}</p></div>`).join('')}</div></div>`,
+say:['Antes das contas, vamos traduzir cada símbolo. D i é a diferença de um par: antes menos depois, de uma colmeia só. O i é só o número da colmeia. E n é quantos pares você tem: aqui, 4 colmeias.','Aquele E grande é o somatório, a letra grega sigma maiúscula. Ele quer dizer: some tudo. E d barra é a média das diferenças. Sempre que aparecer uma barra em cima de uma letra, pense em média.','D i menos d barra mostra quanto cada diferença se afasta da média. E o ao quadrado serve para deixar tudo positivo, senão os negativos cancelariam os positivos.','S d ao quadrado é a variância das diferenças: diz se as colmeias reagiram parecido ou cada uma de um jeito. E n menos 1 aparece duas vezes: na divisão da variância e como graus de liberdade, que escolhem a linha da tabela t.','A raiz quadrada desfaz o quadrado. E a raiz de S d ao quadrado sobre n tem um nome: erro-padrão. É o quanto a média das diferenças oscilaria só por acaso, o ruído.','Por fim, o t: quantos erros-padrão a média das diferenças está longe do zero. Quanto maior, mais forte a evidência. E mi d é a média verdadeira das diferenças na população, que usamos para escrever as hipóteses: H zero diz que mi d é zero, ou seja, o tratamento não fez nada.']},
+
+{c:'Pareadas',t:'Passo 1: média das diferenças',h:`<div class="sc"><span class="tag">Passo 1 de 3</span><h2>A média das diferenças</h2>
+<div class="fm" data-s="0">${tex('\\bar d=\\dfrac{\\sum d_i}{n}',1)}</div>
+<div class="g2"><div class="card" data-s="1"><h3>${tex('\\sum')} quer dizer “some tudo”</h3><p>${tex('\\sum d_i')} é a soma de todas as diferenças: ${tex('2+3+1+3=9')}.</p></div>
+<div class="card" data-s="2"><h3>${tex('n')} é o número de pares</h3><p>São 4 colmeias, então ${tex('n=4')}. Não são 8 medidas: cada par conta uma vez só.</p></div></div>
+<div class="fm" data-s="3">${tex('\\bar d=\\dfrac{9}{4}=2{,}25')}</div>
+<div class="verdict" data-s="4">Em média, cada colmeia produziu <b>2,25 kg a menos</b> depois da troca. Mas isso é diferença de verdade ou só acaso? Os próximos passos respondem.</div></div>`,
+say:['Passo 1: a média das diferenças, que chamamos de d barra. É a soma das diferenças dividida por n.','Aquele símbolo parecido com um E, o sigma maiúsculo, quer dizer some tudo. Somando as diferenças: 2 mais 3 mais 1 mais 3, dá 9.','E n é o número de pares. Temos 4 colmeias, então n é 4. Cuidado: não são 8 medidas, porque cada par conta uma vez só.','Então d barra é 9 dividido por 4, igual a 2,25.','Ou seja: em média, cada colmeia produziu 2,25 quilos a menos depois da troca. Mas será que isso é diferença de verdade, ou só acaso? É isso que os próximos passos respondem.']},
+
+{c:'Pareadas',t:'Passo 2: variância das diferenças',h:`<div class="sc"><span class="tag">Passo 2 de 3</span><h2>O quanto as diferenças variam</h2>
+<div class="g2" style="align-items:start"><div><div class="fm" data-s="0">${tex('S_d^2=\\dfrac{\\sum (d_i-\\bar d)^2}{n-1}',1)}</div>
+<div class="scroll" style="margin-top:12px"><table class="tb"><tr><th>d</th><th data-s="1">d − d̄</th><th data-s="2">(d − d̄)²</th></tr>${cd.map(d=>`<tr><td>${d}</td><td data-s="1">${nf(d-2.25,2)}</td><td data-s="2">${nf((d-2.25)**2,4)}</td></tr>`).join('')}<tr class="sm"><td>Σ = 9</td><td data-s="1">Σ = 0</td><td data-s="2">Σ = 2,75</td></tr></table></div></div>
+<div class="steps"><div data-s="0">A variância mede se as colmeias reagiram <b>parecido</b> (variância pequena) ou cada uma de um jeito (variância grande).</div>
+<div data-s="1"><b>d − d̄</b>: quanto cada diferença se afasta da média 2,25. Repare que a soma dá zero: os negativos cancelam os positivos.</div>
+<div data-s="2">Por isso elevamos <b>ao quadrado</b>: tudo fica positivo. Somando: ${tex('0{,}0625+0{,}5625+1{,}5625+0{,}5625=2{,}75')}</div>
+<div data-s="3">Dividimos por ${tex('n-1=3')} (e não por 4) porque estamos estimando a partir de uma amostra: ${tex('S_d^2=\\dfrac{2{,}75}{3}=0{,}9167')}</div></div></div></div>`,
+say:['Passo 2: a variância das diferenças, S d ao quadrado. Ela mede se as colmeias reagiram de forma parecida, ou se cada uma reagiu de um jeito.','Primeiro, para cada diferença, calculamos quanto ela se afasta da média 2,25. Por exemplo, 2 menos 2,25 dá menos 0,25. Repare que, somando essa coluna, dá zero: os negativos cancelam os positivos.','Por isso elevamos ao quadrado: tudo fica positivo. Menos 0,25 ao quadrado dá 0,0625. Somando a coluna dos quadrados, temos 2,75.','Por fim, dividimos por n menos 1, que é 3, e não por 4, porque estamos estimando a partir de uma amostra. A variância das diferenças é 2,75 dividido por 3, igual a 0,9167.']},
+
+{c:'Pareadas',t:'Passo 3: o t e a decisão',h:`<div class="sc"><span class="tag">Passo 3 de 3</span><h2>O t: sinal dividido por ruído</h2>
+<div class="g2" style="align-items:start"><div class="steps">
+<div data-s="0">${tex('t=\\dfrac{\\bar d}{\\sqrt{S_d^2/n}}')} &nbsp; Em cima, o <b>sinal</b>: a diferença média. Embaixo, o <b>ruído</b>: o quanto essa média oscilaria só por acaso (o erro-padrão).</div>
+<div data-s="1">Ruído: ${tex('\\dfrac{S_d^2}{n}=\\dfrac{0{,}9167}{4}=0{,}2292')} e ${tex('\\sqrt{0{,}2292}=0{,}4787')}</div>
+<div data-s="2">${tex('t=\\dfrac{2{,}25}{0{,}4787}=4{,}70')}: a diferença média está a 4,7 “ruídos” de distância do zero.</div>
+<div data-s="3">${tex('gl=n-1=4-1=3')}. Na tabela t, coluna 0,025 (bilateral 5%): ${tex('t_{tab}=3{,}182')}</div>
+<div class="verdict" data-s="4">4,70 &gt; 3,182 → <b>rejeita-se H0</b>: a troca de alimentação mudou a produção de mel (5%).</div></div>
+<div data-s="3"><svg class="tc" id="c5"></svg></div></div></div>`,
+init(el){curve(el.querySelector('#c5'),{df:3,t:4.70})},
+say:['Passo 3: o t. Pense nele como sinal dividido por ruído. Em cima está o sinal, a diferença média. Embaixo está o ruído, o quanto essa média poderia oscilar só por acaso. Esse ruído tem nome: erro-padrão.','Calculando o ruído: a variância 0,9167 dividida por 4 dá 0,2292. A raiz disso é 0,4787.','Então t é 2,25 dividido por 0,4787, igual a 4,70. Ou seja: a diferença média está a quase cinco ruídos de distância do zero. É bastante!','Os graus de liberdade são n menos 1: 4 menos 1, igual a 3. Na tabela t, na coluna 0,025, que é a do bilateral com 5%, encontramos 3,182.','Como 4,70 é maior que 3,182, rejeitamos H zero: a troca de alimentação mudou a produção de mel. Agora vamos aplicar os mesmos três passos no exemplo do material.']},
+
+{c:'Pareadas',t:'Exemplo: galpões de frango',h:`<div class="sc"><span class="tag">Exemplo do material</span><h2 style="font-size:clamp(24px,3.4vw,34px)">O novo resfriamento mudou a temperatura?</h2>
+<p data-s="0" style="margin:0">15 galpões de frango, temperatura (°C) antes e depois de um novo sistema de refrigeração. ${tex('H_0:\\mu_{Antes}=\\mu_{Depois}')} &nbsp; ${tex('H_1:\\mu_{Antes}\\neq\\mu_{Depois}')}</p>
+<div class="g2" style="align-items:start"><div class="combs" data-s="1">${ant.map((a,i)=>`<div class="hx"><span>${a}→${dep[i]}<b>${a-dep[i]}</b></span></div>`).join('')}</div>
+<div class="steps"><div data-s="2"><b>Passo 1.</b> ${tex('\\sum d=4+3+6+\\dots+1=44')}</div><div data-s="3">${tex('\\bar d=\\dfrac{44}{15}=2{,}9333')}: em média, a temperatura caiu 2,93 °C.</div></div></div></div>`,
+say:['Agora o exemplo do material: a temperatura de 15 galpões de frango, antes e depois de um novo sistema de refrigeração. As hipóteses: H zero, a média antes é igual à média depois. H um, são diferentes.','Cada favo mostra um galpão: temperatura antes, depois, e a diferença em destaque. Por exemplo, 30 menos 26 dá 4.','Passo 1: somando as 15 diferenças, temos 44.','Dividindo por 15 pares, a média das diferenças é 2,9333. Em média, a temperatura caiu quase 3 graus.']},
+
+{c:'Pareadas',t:'Galpões: passos 2 e 3',h:`<div class="sc"><span class="tag">Exemplo do material, continuação</span>
+<div class="g2" style="align-items:start"><div class="scroll" style="max-height:340px;overflow-y:auto"><table class="tb"><tr><th>Galpão</th><th>d</th><th data-s="0">d − d̄</th><th data-s="1">(d − d̄)²</th></tr>${ant.map((a,i)=>{const d=a-dep[i],v=d-44/15;return `<tr><td>${i+1}</td><td>${d}</td><td data-s="0">${nf(v,4)}</td><td data-s="1">${nf(v*v,4)}</td></tr>`}).join('')}<tr class="sm"><td>Σ</td><td>44</td><td data-s="0">0</td><td data-s="1">42,9333</td></tr></table></div>
+<div class="steps"><div data-s="0"><b>Passo 2.</b> Cada diferença menos a média 2,9333. Ex.: ${tex('4-2{,}9333=1{,}0667')} e ${tex('1-2{,}9333=-1{,}9333')}</div>
+<div data-s="1">Ao quadrado e somando: ${tex('\\sum(d-\\bar d)^2=42{,}9333')}</div>
+<div data-s="2">${tex('S_d^2=\\dfrac{42{,}9333}{15-1}=3{,}0667')}</div>
+<div data-s="3"><b>Passo 3.</b> Ruído: ${tex('\\sqrt{3{,}0667/15}=\\sqrt{0{,}2044}=0{,}4522')}</div>
+<div data-s="4">${tex('t=\\dfrac{2{,}9333}{0{,}4522}=6{,}49')} &nbsp; ${tex('gl=14')} &nbsp; ${tex('t_{tab}=2{,}145')}</div>
+<div class="verdict" data-s="5">6,49 &gt; 2,145 → <b>rejeita-se H0</b>: as temperaturas antes e depois diferem (5%).</div></div></div>
+<p class="note" data-s="0">No PDF, alguns desvios aparecem sem o sinal de menos (ex.: 1 − 2,9333 = −1,9333). Os quadrados e o resultado final estão certos.</p></div>`,
+say:['Passo 2 nos galpões: para cada diferença, subtraímos a média 2,9333. Por exemplo, 4 menos 2,9333 dá 1,0667. E 1 menos 2,9333 dá menos 1,9333.','Elevando cada valor ao quadrado e somando a coluna, chegamos a 42,9333.','Dividindo por 15 menos 1, que é 14, a variância das diferenças é 3,0667.','Passo 3: o ruído é a raiz de 3,0667 dividido por 15, que dá 0,4522.','Então t é 2,9333 dividido por 0,4522, igual a 6,49. Com 14 graus de liberdade, o t tabelado é 2,145.','Como 6,49 é maior que 2,145, rejeitamos H zero: o novo sistema mudou a temperatura dos galpões.']},
+
+{c:'Pareadas',t:'Quiz 3',...quiz('Você mede a produção de mel das mesmas 12 colmeias antes e depois de plantar girassóis ao redor. Qual teste t usar?',['Teste t para uma amostra','Teste t para amostras pareadas','Teste t para duas amostras independentes'],1,'São as mesmas colmeias medidas duas vezes: dados pareados, com gl = 12 − 1 = 11.'),
+say:['Quiz com cheirinho de mel!']},
+
+{c:'Teste F',t:'Comparando variâncias',h:`<div class="sc"><h2>Duas amostras independentes: primeiro, o teste F</h2>
+<p data-s="0" style="margin:0">Antes do teste t é preciso saber se as variâncias são parecidas (<b>homocedásticas</b>) ou diferentes (<b>heterocedásticas</b>). Quem responde é o <b>teste F de Fisher</b>.</p>
+<svg class="dots" id="dt" data-s="0" aria-hidden="true"></svg>
+<div class="g2"><div class="card" data-s="1"><h3>Homocedásticas</h3><p><b>Homo</b> = igual, <b>cedástico</b> = espalhamento. Os dois grupos se espalham <b>parecido</b>: variâncias iguais.</p></div><div class="card" data-s="1"><h3>Heterocedásticas</h3><p><b>Hetero</b> = diferente. Um grupo se espalha <b>bem mais</b> que o outro: variâncias diferentes.</p></div></div>
+<div class="g2"><div class="fm" data-s="2">${tex('H_0:\\sigma_A^2=\\sigma_B^2\\;\\;H_1:\\sigma_A^2\\neq\\sigma_B^2')}</div><div class="fm" data-s="3">${tex('F=\\dfrac{S^2_{maior}}{S^2_{menor}}')}<br><span class="note">F calc ≤ F tab → homocedásticas · F calc &gt; F tab → heterocedásticas</span></div></div></div>`,
+init(el){const sv=el.querySelector('#dt');const draw=()=>{const W=sv.clientWidth||600;let r=7,s='';const rnd=()=>{r=(r*9301+49297)%233280;return r/233280};const g=()=>(rnd()+rnd()+rnd()-1.5)*1.4;[['Colmeia A: variância pequena',.08,40],['Colmeia B: variância grande',.24,110]].forEach(([l,sd,y])=>{s+=`<text x="10" y="${y-22}" font-size="14" font-weight="800" fill="currentColor">${l}</text>`;for(let i=0;i<26;i++)s+=`<circle cx="${(W/2+g()*sd*W).toFixed(1)}" cy="${y+g()*5}" r="6" fill="var(--honey)" stroke="var(--ink)" stroke-width="1.5"/>`});sv.innerHTML=s};const r2=new ResizeObserver(draw);r2.observe(sv);draw()},
+say:['Agora vamos comparar dois grupos diferentes, como duas colmeias. Antes do teste t, precisamos saber uma coisa: os dois grupos se espalham parecido? Veja as bolinhas: na colmeia B, os valores se espalham muito mais que na A.','Dois nomes difíceis, mas fáceis de entender. Homo quer dizer igual, e cedástico quer dizer espalhamento. Homocedásticas: os grupos se espalham parecido. Hetero quer dizer diferente. Heterocedásticas: um grupo se espalha bem mais que o outro.','Quem decide é o teste F de Fisher. H zero diz que as variâncias das populações são iguais. H um diz que são diferentes.','O F é a variância maior dividida pela menor. Se o F calculado for menor ou igual ao tabelado, são homocedásticas. Se for maior, heterocedásticas. Isso importa porque cada caso tem a sua fórmula de t.']},
+
+{c:'Teste F',t:'Dicionário: teste F',h:`<div class="sc"><span class="tag">Dicionário do teste F</span><h2>O que cada símbolo quer dizer</h2>
+${dic([
+[0,'\\sigma_A^2','“sigma A ao quadrado”','Variância verdadeira da população A, que não conhecemos.','Escrever as hipóteses: H0 diz σ²A = σ²B.'],
+[0,'S_A^2','“esse A ao quadrado”','Variância da amostra A, calculada com os dados.','É o que você tem em mãos para estimar σ²A.'],
+[1,'F','“efe calculado”','Variância maior dividida pela menor. Sempre dá 1 ou mais.','Perto de 1: variâncias parecidas. Quanto maior, mais diferentes.'],
+[1,'gl_n,\\;gl_d','“gl do numerador e do denominador”','n − 1 do grupo que ficou em cima e n − 1 do grupo que ficou embaixo.','Achar o F na tabela: coluna = gl do numerador, linha = gl do denominador.'],
+[2,'F_{tab}','“efe tabelado”','O limite da tabela F com 5%.','F calc ≤ F tab → homocedásticas. F calc &gt; F tab → heterocedásticas.']
+])}</div>`,
+say:['Sigma A ao quadrado é a variância verdadeira da população A, que a gente não conhece. Ela aparece nas hipóteses. E S A ao quadrado é a variância da amostra A, calculada com os seus dados.','F é a variância maior dividida pela menor, por isso sempre dá 1 ou mais. Se der perto de 1, as variâncias são parecidas. O F tem dois graus de liberdade: n menos 1 do grupo de cima, o numerador, e n menos 1 do grupo de baixo, o denominador.','O F tabelado é o limite da tabela F com 5%. Na tabela, a coluna é o grau de liberdade do numerador e a linha é o do denominador.']},
+
+{c:'Teste F',t:'Exemplo: frangos',h:`<div class="sc"><span class="tag">Exemplo do material</span><h2 style="font-size:clamp(24px,3.4vw,34px)">Recôncavo × Oeste: peso de abate</h2>
+<div class="g2"><div class="card" data-s="0"><h3>Recôncavo (A)</h3><p>21 frangos, média 2.300 g, variância ${tex('S_A^2=22.500')} g²</p></div><div class="card" data-s="0"><h3>Oeste (B)</h3><p>21 frangos, média 2.100 g, variância ${tex('S_B^2=18.500')} g²</p></div></div>
+<div class="steps"><div data-s="1"><b>Passo 1, quem vai em cima.</b> 22.500 &gt; 18.500, então a variância do Recôncavo fica no numerador.</div>
+<div data-s="2"><b>Passo 2, o F.</b> ${tex('F=\\dfrac{22.500}{18.500}=1{,}22')}: a variância de um é só 22% maior.</div>
+<div data-s="3"><b>Passo 3, os gl.</b> ${tex('gl_n=21-1=20')} e ${tex('gl_d=21-1=20')}</div>
+<div data-s="4"><b>Passo 4, a tabela F.</b> Coluna 20, linha 20 → ${tex('F_{tab}=2{,}12')}</div>
+<div class="verdict" data-s="5">1,22 ≤ 2,12 → <b>H0 não é rejeitada</b>: as populações são homocedásticas (teste F, 5%). Usaremos o t para homocedásticas.</div></div></div>`,
+say:['Exemplo do material: o peso de abate de frangos em duas aviculturas, Recôncavo e Oeste, com 21 frangos cada. Recôncavo tem variância de 22.500, e Oeste, 18.500.','Passo 1: quem vai em cima? A maior variância. 22.500 é maior, então o Recôncavo fica no numerador.','Passo 2: F é 22.500 dividido por 18.500, igual a 1,22. A variância de um é só 22% maior que a do outro.','Passo 3: os graus de liberdade. 21 menos 1 dá 20 no numerador, e 21 menos 1 dá 20 no denominador.','Passo 4: na tabela F, coluna 20 e linha 20, encontramos 2,12.','Como 1,22 é menor que 2,12, não rejeitamos H zero. As populações são homocedásticas, e por isso vamos usar a fórmula do t para homocedásticas.']},
+
+{c:'Independentes',t:'Homocedásticas: a ideia',h:`<div class="sc"><h2>Independentes e homocedásticas</h2>
+<div class="g2" style="align-items:start"><div class="steps">
+<div data-s="0">Dois grupos <b>diferentes</b> (frangos do Recôncavo × frangos do Oeste), e o teste F disse que eles se espalham <b>parecido</b>.</div>
+<div data-s="1">Se o espalhamento é parecido, dá para <b>juntar</b> as duas variâncias numa só, mais confiável: o ${tex('S_{AB}')}, desvio-padrão combinado.</div>
+<div data-s="2">De novo é <b>sinal ÷ ruído</b>. Sinal: a distância entre as duas médias. Ruído: o ${tex('S_{AB}')} ajustado pelo tamanho dos grupos.</div></div>
+<div><div class="fm" data-s="2">${tex('t=\\dfrac{|\\bar X_A-\\bar X_B|}{S_{AB}\\sqrt{\\dfrac1{n_A}+\\dfrac1{n_B}}}',1)}</div><div class="fm" data-s="1" style="margin-top:10px">${tex('S_{AB}=\\sqrt{\\dfrac{S_A^2(n_A-1)+S_B^2(n_B-1)}{n_A+n_B-2}}',1)}</div></div></div></div>`,
+say:['Agora, dois grupos diferentes: os frangos do Recôncavo e os do Oeste. E o teste F já nos disse que eles se espalham parecido. São homocedásticos.','Se o espalhamento é parecido, dá para juntar as duas variâncias numa só, mais confiável. Esse é o S A B, o desvio-padrão combinado.','E de novo a fórmula é sinal dividido por ruído. O sinal é a distância entre as duas médias, e o ruído é o S A B ajustado pelo tamanho dos grupos. Vamos traduzir cada pedaço.']},
+
+{c:'Independentes',t:'Dicionário: homocedásticas',h:`<div class="sc"><span class="tag">Dicionário das homocedásticas</span><h2>O que cada símbolo quer dizer</h2>
+${dic([
+[0,'\\bar X_A,\\;\\bar X_B','“X barra A, X barra B”','A média de cada grupo.','O sinal é a distância entre elas: |X̄A − X̄B|.'],
+[0,'n_A,\\;n_B','“ene A, ene B”','O tamanho de cada grupo.','Pesar as variâncias e calcular os graus de liberdade.'],
+[1,'S_A^2(n_A-1)','“S A ao quadrado vezes nA menos 1”','Cada variância é multiplicada pelo tamanho do seu grupo menos 1.','Grupo maior pesa mais na hora de juntar as variâncias.'],
+[1,'S_{AB}','“esse A B”','Desvio-padrão combinado: as duas variâncias juntas numa só (com raiz no fim).','Uma medida mais firme da bagunça, usando os dados dos dois grupos.'],
+[2,'\\sqrt{\\tfrac1{n_A}+\\tfrac1{n_B}}','“raiz de 1 sobre nA mais 1 sobre nB”','Um ajuste pelo tamanho dos dois grupos.','Multiplicado pelo S_AB, vira o ruído (o erro-padrão da diferença).'],
+[2,'gl=n_A+n_B-2','“graus de liberdade”','Soma dos tamanhos menos 2: perde 1 por grupo.','Escolher a linha da tabela t.']
+])}</div>`,
+say:['X barra A e X barra B são as médias de cada grupo. A distância entre elas é o sinal. E n A e n B são os tamanhos de cada grupo.','Para juntar as variâncias, cada uma é multiplicada pelo tamanho do seu grupo menos 1. Assim, um grupo maior pesa mais. Somando, dividindo e tirando a raiz, chegamos ao S A B, o desvio-padrão combinado.','A raiz de 1 sobre n A mais 1 sobre n B é um ajuste pelo tamanho dos grupos. Multiplicada pelo S A B, ela vira o ruído. E os graus de liberdade são n A mais n B menos 2: perdemos 1 por grupo.']},
+
+{c:'Independentes',t:'Frangos passo a passo',h:`<div class="sc"><span class="tag">Exemplo do material</span><h2 style="font-size:clamp(24px,3.4vw,34px)">Frangos: o peso de abate difere?</h2>
+<div class="g2" style="align-items:start"><div class="steps">
+<div data-s="0"><b>Passo 1, sinal.</b> ${tex('|2300-2100|=200')} g</div>
+<div data-s="1"><b>Passo 2, juntar as variâncias.</b> ${tex('22.500\\times20=450.000')} e ${tex('18.500\\times20=370.000')}. Soma: 820.000. Dividido por ${tex('21+21-2=40')}: 20.500. Raiz: ${tex('S_{AB}=143{,}18')}</div>
+<div data-s="2"><b>Passo 3, ruído.</b> ${tex('\\tfrac1{21}+\\tfrac1{21}=0{,}0952')}, raiz ${tex('=0{,}3086')}. Ruído: ${tex('143{,}18\\times0{,}3086=44{,}18')}</div>
+<div data-s="3"><b>Passo 4, t.</b> ${tex('t=\\dfrac{200}{44{,}18}=4{,}5264')}</div>
+<div data-s="4"><b>Passo 5, tabela.</b> ${tex('gl=40')}. A tabela pula de 30 para ∞, então ${tex('1{,}96<t_{tab}<2{,}042')} (o valor exato é 2,021).</div>
+<div class="verdict" data-s="5">4,5264 &gt; 2,042 → <b>rejeita-se H0</b>: o peso vivo ao abate difere entre as aviculturas (5%).</div></div>
+<div data-s="4"><svg class="tc" id="c7"></svg></div></div>
+<p class="note" data-s="1">No PDF, a conta do S_AB aparece dividida por “21+21”, mas o certo é 21+21−2 = 40. O resultado 143,18 está certo.</p></div>`,
+init(el){curve(el.querySelector('#c7'),{df:40,t:4.5264})},
+say:['Passo 1, o sinal: o módulo de 2.300 menos 2.100 dá 200 gramas.','Passo 2, juntar as variâncias. 22.500 vezes 20 dá 450 mil. 18.500 vezes 20 dá 370 mil. Somando, 820 mil. Dividindo por 21 mais 21 menos 2, que é 40, dá 20.500. A raiz disso é 143,18: esse é o S A B.','Passo 3, o ruído. Um sobre 21 mais um sobre 21 dá 0,0952. A raiz é 0,3086. Multiplicando por 143,18, o ruído é 44,18.','Passo 4, o t: 200 dividido por 44,18, igual a 4,5264.','Passo 5, a tabela: os graus de liberdade são 40. Como a tabela pula de 30 para infinito, o t tabelado fica entre 1,96 e 2,042.','Como 4,5264 é bem maior, rejeitamos H zero: o peso ao abate é diferente nas duas aviculturas.']},
+
+{c:'Independentes',t:'Heterocedásticas: a ideia',h:`<div class="sc"><h2>Independentes e heterocedásticas</h2>
+<div class="g2" style="align-items:start"><div class="steps">
+<div data-s="0">Dois grupos diferentes, mas agora o teste F disse que eles se espalham de forma <b>bem diferente</b>.</div>
+<div data-s="1">Aí <b>não dá para juntar</b> as variâncias. Cada grupo entra com o seu próprio ruído, ${tex('S^2/n')}, e somamos os dois.</div>
+<div data-s="2">Os graus de liberdade também mudam: usamos uma fórmula de <b>correção</b> (de Welch), que costuma dar um número quebrado, como 21,78.</div></div>
+<div><div class="fm" data-s="1">${tex('t=\\dfrac{|\\bar X_A-\\bar X_B|}{\\sqrt{\\dfrac{S_A^2}{n_A}+\\dfrac{S_B^2}{n_B}}}',1)}</div><div class="fm" data-s="2" style="margin-top:10px">${tex('gl=\\dfrac{\\left(\\dfrac{S_A^2}{n_A}+\\dfrac{S_B^2}{n_B}\\right)^2}{\\dfrac{(S_A^2/n_A)^2}{n_A-1}+\\dfrac{(S_B^2/n_B)^2}{n_B-1}}',1)}</div></div></div>
+${dic([
+[3,'S_A^2/n_A','“S A ao quadrado sobre nA”','O ruído só do grupo A (variância dividida pelo tamanho).','Cada grupo entra com o seu ruído, sem misturar.'],
+[3,'\\sqrt{\\tfrac{S_A^2}{n_A}+\\tfrac{S_B^2}{n_B}}','“raiz da soma dos ruídos”','O erro-padrão da diferença quando as variâncias são diferentes.','É o denominador do t.'],
+[3,'gl','“graus de liberdade corrigidos”','Em cima: a soma dos ruídos ao quadrado. Embaixo: cada ruído ao quadrado dividido pelo seu n − 1.','Escolher a linha da tabela t (use os vizinhos se der quebrado).']
+])}</div>`,
+say:['Agora o caso em que o teste F diz que os grupos se espalham de forma bem diferente: heterocedásticos.','Aí não dá para juntar as variâncias. Cada grupo entra com o seu próprio ruído, a variância dividida pelo tamanho do grupo, e somamos os dois.','Os graus de liberdade também mudam. Usamos uma fórmula de correção, chamada de Welch, que costuma dar um número quebrado.','Traduzindo: S A ao quadrado sobre n A é o ruído do grupo A. A raiz da soma dos dois ruídos é o denominador do t. E na fórmula dos graus de liberdade, em cima vai a soma dos ruídos ao quadrado, e embaixo, cada ruído ao quadrado dividido pelo seu n menos 1.']},
+
+{c:'Independentes',t:'Suínos: o F e o t',h:`<div class="sc"><span class="tag">Exemplo do material</span><h2 style="font-size:clamp(24px,3.4vw,34px)">Suínos: a dieta deu resultados diferentes?</h2>
+<p data-s="0" style="margin:0">Conversão alimentar com dieta de soja e milho, 21 animais por fazenda. <b>Entre Rios (A)</b>: x̄ = 2,4636, S² = 0,0165. <b>São Gonçalo (B)</b>: x̄ = 2,2636, S² = 0,3705.</p>
+<div class="steps"><div data-s="1"><b>Passo 0, teste F.</b> ${tex('F=\\dfrac{0{,}3705}{0{,}0165}=22{,}45')}, bem maior que ${tex('F_{tab}=2{,}12')} → <b>heterocedásticas</b></div>
+<div data-s="2"><b>Passo 1, sinal.</b> ${tex('|2{,}4636-2{,}2636|=0{,}2')}</div>
+<div data-s="3"><b>Passo 2, ruído de cada grupo.</b> A: ${tex('0{,}0165/21=0{,}000786')} · B: ${tex('0{,}3705/21=0{,}017643')}. Soma: ${tex('0{,}018429')}. Raiz: ${tex('0{,}135752')}</div>
+<div data-s="4"><b>Passo 3, t.</b> ${tex('t=\\dfrac{0{,}2}{0{,}135752}=1{,}4733')}</div></div></div>`,
+say:['Exemplo do material: uma dieta de soja e milho para suínos, em duas fazendas, com 21 animais cada. Entre Rios teve média 2,4636 e variância 0,0165. São Gonçalo teve média 2,2636 e variância 0,3705.','Passo zero, o teste F: 0,3705 dividido por 0,0165 dá 22,45, muito maior que 2,12. As populações são heterocedásticas, então usamos a fórmula com ruídos separados.','Passo 1, o sinal: 2,4636 menos 2,2636 dá 0,2.','Passo 2, o ruído de cada grupo. Em Entre Rios, 0,0165 dividido por 21 dá 0,000786. Em São Gonçalo, 0,3705 dividido por 21 dá 0,017643. Somando, 0,018429. A raiz é 0,135752.','Passo 3, o t: 0,2 dividido por 0,135752, igual a 1,4733.']},
+
+{c:'Independentes',t:'Suínos: gl e decisão',h:`<div class="sc"><span class="tag">Exemplo do material, continuação</span><h2 style="font-size:clamp(24px,3.4vw,34px)">Os graus de liberdade corrigidos</h2>
+<div class="g2" style="align-items:start"><div class="steps">
+<div data-s="0"><b>Em cima:</b> a soma dos ruídos ao quadrado. ${tex('0{,}018429^2=0{,}00033961')}</div>
+<div data-s="1"><b>Embaixo:</b> cada ruído ao quadrado dividido por ${tex('21-1=20')}. A: ${tex('0{,}000786^2/20=0{,}000000031')} · B: ${tex('0{,}017643^2/20=0{,}000015564')}. Soma: ${tex('0{,}000015595')}</div>
+<div data-s="2"><b>Divisão:</b> ${tex('gl=\\dfrac{0{,}00033961}{0{,}000015595}=21{,}78')}</div>
+<div data-s="3"><b>Tabela:</b> 21,78 fica entre as linhas 20 (2,086) e 25 (2,060), então ${tex('t_{tab}\\approx2{,}08')}</div>
+<div class="verdict" data-s="4">1,4733 &lt; 2,08 → <b>H0 não é rejeitada</b>: não é possível afirmar que as médias diferem (5%).</div></div>
+<div data-s="3"><svg class="tc" id="c8"></svg></div></div></div>`,
+init(el){curve(el.querySelector('#c8'),{df:21.78,t:1.4733})},
+say:['Agora os graus de liberdade corrigidos. Em cima vai a soma dos ruídos ao quadrado: 0,018429 ao quadrado dá 0,00033961.','Embaixo, cada ruído ao quadrado, dividido por 21 menos 1, que é 20. O de Entre Rios dá um número bem pequeno, 0,000000031. O de São Gonçalo dá 0,000015564. Somando, 0,000015595.','Dividindo o de cima pelo de baixo, os graus de liberdade dão 21,78.','Na tabela, 21,78 fica entre as linhas 20 e 25, então o t tabelado fica entre 2,06 e 2,086, perto de 2,08. Veja na curva: a abelha ficou fora da área rosa.','Como 1,4733 é menor que o t tabelado, não rejeitamos H zero. Não dá para afirmar que as médias das duas fazendas são diferentes.']},
+
+{c:'Independentes',t:'Quiz 4',...quiz('Variâncias amostrais: S²A = 40 e S²B = 10. O F tabelado é 2,12. As populações são…',['Homocedásticas','Heterocedásticas'],1,'F = 40 / 10 = 4, maior que 2,12: rejeita-se H0 do teste F, então são heterocedásticas e usamos a fórmula com variâncias separadas.'),
+say:['Mais um quiz. Faça a conta do F de cabeça!']},
+
+{c:'Independentes',t:'Quiz 5',...quiz('Duas amostras independentes e homocedásticas, com nA = 15 e nB = 12. Quantos graus de liberdade tem o teste t?',['26','25','27','14'],1,'gl = nA + nB − 2 = 15 + 12 − 2 = 25.'),
+say:['Último quiz antes do resumo.']},
+
+{c:'Resumo',t:'Resumo da colmeia',h:`<div class="sc"><h2>Resumo: qual teste t usar</h2><div class="sum">
+<div class="card" data-s="0"><h3>Uma amostra</h3><div class="fm">${tex('t=\\frac{|\\bar x-\\mu|}{S/\\sqrt n}')}</div><p>gl = n − 1. Compara a média de uma amostra com uma média de referência.</p></div>
+<div class="card" data-s="1"><h3>Pareadas</h3><div class="fm">${tex('t=\\frac{\\bar d}{\\sqrt{S_d^2/n}}')}</div><p>gl = n − 1. Compara antes e depois de um tratamento.</p></div>
+<div class="card" data-s="2"><h3>Independentes, homocedásticas</h3><div class="fm">${tex('t=\\frac{|\\bar X_A-\\bar X_B|}{S_{AB}\\sqrt{1/n_A+1/n_B}}')}</div><p>gl = nA + nB − 2. Teste F não rejeitou H0.</p></div>
+<div class="card" data-s="3"><h3>Independentes, heterocedásticas</h3><div class="fm">${tex('t=\\frac{|\\bar X_A-\\bar X_B|}{\\sqrt{S_A^2/n_A+S_B^2/n_B}}')}</div><p>gl pela fórmula grande. Teste F rejeitou H0.</p></div></div>
+<div class="verdict" data-s="4">Regra de ouro: <b>t calculado &gt; t tabelado → rejeita H0</b>. Caso contrário, não rejeita.</div></div>`,
+say:['Resumindo. Uma amostra: compara com uma média de referência, gl igual a n menos 1.','Pareadas: antes e depois, usando as diferenças, gl igual a n menos 1.','Independentes e homocedásticas: variância combinada, gl igual a n A mais n B menos 2.','Independentes e heterocedásticas: variâncias separadas e a fórmula grande dos graus de liberdade.','E a regra de ouro: se t calculado for maior que t tabelado, rejeita H zero.']},
+
+{c:'Laboratório',t:'Laboratório: duas amostras',h:`<div class="sc"><span class="tag">Laboratório final</span><h2 style="font-size:clamp(24px,3.4vw,34px)">Compare duas colmeias independentes</h2>
+<div class="form"><label>x̄ A<input id="b1" type="number" value="2300" step="any"></label><label>S² A<input id="b2" type="number" value="22500" step="any"></label><label>n A<input id="b3" type="number" value="21" step="1"></label><label>x̄ B<input id="b4" type="number" value="2100" step="any"></label><label>S² B<input id="b5" type="number" value="18500" step="any"></label><label>n B<input id="b6" type="number" value="21" step="1"></label></div>
+<div class="seg"><button id="p1" class="on">Frangos (homocedásticas)</button><button id="p2">Suínos (heterocedásticas)</button></div>
+<div class="g2" style="align-items:center"><div class="res" id="b_r"></div><svg class="tc" id="c4"></svg></div><div class="verdict" id="b_v"></div>
+<p class="note">Valores tabelados calculados na hora com α = 5% (F com uma cauda, como no material; t bilateral).</p></div>`,
+init(el){const q=id=>el.querySelector('#'+id),g=id=>+q(id).value;const up=()=>{const xa=g('b1'),va=g('b2'),na=Math.round(g('b3')),xb=g('b4'),vb=g('b5'),nb=Math.round(g('b6'));if(!(va>0&&vb>0&&na>1&&nb>1))return;const hi=va>=vb,F=hi?va/vb:vb/va,d1=hi?na-1:nb-1,d2=hi?nb-1:na-1,Ft=fcrit(.05,d1,d2),homo=F<=Ft;let t,df;if(homo){const sab=Math.sqrt((va*(na-1)+vb*(nb-1))/(na+nb-2));t=Math.abs(xa-xb)/(sab*Math.sqrt(1/na+1/nb));df=na+nb-2}else{const a=va/na,b=vb/nb;t=Math.abs(xa-xb)/Math.sqrt(a+b);df=(a+b)**2/(a*a/(na-1)+b*b/(nb-1))}const tt=tcrit(.025,df);q('b_r').innerHTML=`<div>F calculado<b>${nf(F,3)}</b></div><div>F tabelado<b>${nf(Ft,3)}</b></div><div>t calculado<b>${nf(t)}</b></div><div>gl<b>${nf(df,2)}</b></div><div>t tabelado<b>${nf(tt,3)}</b></div>`;q('b_v').innerHTML=`Variâncias <b>${homo?'homocedásticas':'heterocedásticas'}</b> → ${t>tt?'t calc &gt; t tab → <b>rejeita-se H0</b>: as médias diferem.':'t calc ≤ t tab → <b>não se rejeita H0</b>: não dá para afirmar que as médias diferem.'}`;curve(q('c4'),{df,t})};
+const set=(v,b)=>{['b1','b2','b3','b4','b5','b6'].forEach((id,i)=>q(id).value=v[i]);q('p1').classList.toggle('on',b===1);q('p2').classList.toggle('on',b===2);up()};
+q('p1').onclick=()=>set([2300,22500,21,2100,18500,21],1);q('p2').onclick=()=>set([2.4636,.0165,21,2.2636,.3705,21],2);el.querySelectorAll('input').forEach(i=>i.addEventListener('input',up));up()},
+say:['Último laboratório! Esta calculadora faz tudo sozinha: o teste F, escolhe a fórmula certa do t e mostra a decisão.','Use os botões para carregar os exemplos dos frangos e dos suínos, ou digite os dados das suas próprias colmeias. Você chegou ao fim da aula. Bom trabalho, abelhinha!']}
+];
+
+/* ---------- motor do vídeo ---------- */
+const $=id=>document.getElementById(id);
+const stage=$('stage'),cap=$('cap');
+let si=0,st=0,playing=false,tm=0,voice=true,speed=1,tok=0;const answered=new Set();
+const au=new Audio();au.preservesPitch=true;
+const fnv=s=>{let h=0x811c9dc5;for(let i=0;i<s.length;i++){h^=s.charCodeAt(i);h=Math.imul(h,0x01000193)>>>0}return h.toString(36)};
+const total=S.reduce((a,s)=>a+s.say.length,0);
+const chapNames=[...new Set(S.map(s=>s.c))];
+$('chaps').innerHTML=chapNames.map(c=>`<button data-c="${c}">${c}</button>`).join('');
+$('toc').innerHTML=S.map((s,i)=>`<button data-i="${i}"><b>${s.t}</b><span>${s.c}${s.quiz?' · quiz':''}</span></button>`).join('');
+
+function hint(on){let h=stage.querySelector('.hint');if(h)h.classList.toggle('on',on)}
+function load(i){
+  si=i;st=0;const s=S[i];
+  stage.innerHTML=s.h+'<div class="hint">Responda para continuar</div>';
+  try{renderTex(stage)}catch(_){}
+  if(s.init)s.init(stage);
+  if(s.quiz){const qz=s.quiz;stage.querySelectorAll('[data-o]').forEach(b=>b.onclick=()=>{const k=+b.dataset.o,ok=k===qz.a;b.classList.add(ok?'r':'w');if(ok){answered.add(i);stage.querySelectorAll('[data-o]').forEach(x=>x.disabled=true);hint(false)}stage.querySelector('#fb').innerHTML=(ok?'<span class="acc">Acertou!</span> ':'<span class="rej">Ainda não.</span> ')+(ok?qz.why:'Tente outra opção.');if(ok){cap.textContent=qz.why;speak(qz.why,()=>{if(playing&&si===i){clearTimeout(tm);tm=setTimeout(adv,1200)}})}})}
+  document.querySelectorAll('#chaps button').forEach(b=>{const ci=chapNames.indexOf(b.dataset.c),cur=chapNames.indexOf(s.c);b.classList.toggle('on',ci===cur);b.classList.toggle('done',ci<cur)});
+  show();
+}
+function show(){
+  const s=S[si];
+  stage.querySelectorAll('[data-s]').forEach(e=>e.classList.toggle('on',+e.dataset.s<=st));
+  if(s.step)s.step(st,stage);
+  cap.textContent=s.say[st];
+  const done=S.slice(0,si).reduce((a,x)=>a+x.say.length,0)+st+1;
+  $('fill').style.width=(done/total*100)+'%';
+  $('pos').textContent=`Cena ${si+1} de ${S.length}`;
+  clearTimeout(tm);
+  if(playing)run();
+}
+function run(){
+  const txt=S[si].say[st];
+  if(voice)speak(txt,()=>{tm=setTimeout(adv,500)});
+  else tm=setTimeout(adv,Math.max(3500,txt.split(' ').length*380)/speed);
+}
+function adv(){
+  const s=S[si];
+  if(st<s.say.length-1){st++;show();return}
+  if(s.quiz&&!answered.has(si)){hint(true);return}
+  if(si<S.length-1)load(si+1);else setPlay(false);
+}
+function back(){if(st>0){st--;show()}else if(si>0){load(si-1);st=S[si].say.length-1;show()}}
+function fwd(){const s=S[si];if(st<s.say.length-1){st++;show()}else if(si<S.length-1)load(si+1)}
+function speak(t,cb){
+  if(!voice){if(cb)setTimeout(cb,Math.max(3500,t.split(' ').length*380)/speed);return}
+  const my=++tok,f=()=>{if(my===tok){tok++;cb&&cb()}},late=()=>{if(my===tok)tm=setTimeout(f,Math.max(3500,t.split(' ').length*380)/speed)};
+  au.pause();
+  clip(t).then(u=>{if(my!==tok)return;au.onended=f;au.onerror=late;au.src=u;au.playbackRate=speed;const p=au.play();if(p)p.then(()=>{$('vlbl').textContent='Narração ligada'},()=>{$('vlbl').textContent='Toque no play para ouvir';late()})},()=>{$('vlbl').textContent='Áudio não carregou';late()});
+  const nx=S[si].say[st+1]||S[si+1]?.say[0];if(nx)clip(nx).catch(()=>{});
+}
+const clips=new Map();
+function clip(t){const k=fnv(t);if(!clips.has(k))clips.set(k,fetch('audio/'+k+'.mp3').then(r=>{if(!r.ok)throw 0;return r.blob()}).then(b=>URL.createObjectURL(b)).catch(e=>{clips.delete(k);throw e}));return clips.get(k)}
+function stopVoice(){tok++;au.pause()}
+function setPlay(p){
+  playing=p;clearTimeout(tm);if(!p)stopVoice();
+  $('pico').innerHTML=p?'<path d="M6 4h4v16H6zM14 4h4v16h-4z"/>':'<path d="M7 4v16l13-8z"/>';
+  $('plbl').textContent=p?'Pausar':'Play';$('play').setAttribute('aria-label',p?'Pausar':'Reproduzir');
+  if(p){const s=S[si];if(s.quiz&&!answered.has(si)&&st===s.say.length-1){run()}else run()}
+}
+$('play').onclick=()=>setPlay(!playing);
+$('next').onclick=()=>{stopVoice();fwd()};
+$('prev').onclick=()=>{stopVoice();back()};
+$('voz').onclick=()=>{voice=!voice;$('voz').setAttribute('aria-pressed',voice);$('vlbl').textContent=voice?'Narração ligada':'Narração desligada';if(!voice)stopVoice();else if(playing){clearTimeout(tm);run()}};
+$('vel').onchange=e=>{speed=+e.target.value;if(playing){clearTimeout(tm);stopVoice();run()}};
+$('chaps').onclick=e=>{const b=e.target.closest('button');if(!b)return;stopVoice();load(S.findIndex(s=>s.c===b.dataset.c))};
+$('toc').onclick=e=>{const b=e.target.closest('button');if(!b)return;stopVoice();load(+b.dataset.i);$('stage').scrollIntoView({behavior:'smooth',block:'center'})};
+$('bar').onclick=e=>{const r=e.currentTarget.getBoundingClientRect(),g=Math.floor((e.clientX-r.left)/r.width*total);let acc=0;for(let i=0;i<S.length;i++){if(g<acc+S[i].say.length){stopVoice();load(i);st=Math.max(0,g-acc);show();return}acc+=S[i].say.length}};
+document.addEventListener('keydown',e=>{if(e.target.closest('input,select,textarea'))return;if(e.key===' '&&!e.target.closest('button')){e.preventDefault();setPlay(!playing)}else if(e.key==='ArrowRight'){stopVoice();fwd()}else if(e.key==='ArrowLeft'){stopVoice();back()}});
+try{speechSynthesis.getVoices()}catch(_){}
+load(0);
+}
+</script>
+</body>
+</html>
